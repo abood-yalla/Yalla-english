@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="يلا إنجلش">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>منصة يلا إنجلش</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#fff7e8;--card:#ffffff;--fg:#1d1a3a;--mute:#6b678a;--p:#6c3df5;--p2:#ff4d8d;--ok:#13b36b;--bad:#ef4444;--gold:#ffb800;--line:#e7e0f5;--sh:0 2px 0 rgba(29,26,58,.10),0 12px 24px -14px rgba(29,26,58,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14112b;--card:#201c42;--fg:#f4f1ff;--mute:#a9a4d0;--p:#8b63ff;--p2:#ff5c9a;--line:#352f66;--sh:0 2px 0 rgba(0,0,0,.35),0 12px 24px -14px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14112b;--card:#201c42;--fg:#f4f1ff;--mute:#a9a4d0;--p:#8b63ff;--p2:#ff5c9a;--line:#352f66;--sh:0 2px 0 rgba(0,0,0,.35),0 12px 24px -14px rgba(0,0,0,.8);color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:Cairo,system-ui,sans-serif;direction:rtl;margin:0;min-height:100vh;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-size:18px}
+#app{max-width:640px;margin:0 auto}
+h1,h2,h3{margin:.3em 0;font-weight:900;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.btn{background:var(--p);color:#fff;font-weight:900;padding:14px 22px;border-radius:18px;box-shadow:var(--sh);min-height:52px;font-size:20px;width:100%;transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.alt{background:var(--card);color:var(--fg);border:2px solid var(--line)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}.btn.sm{width:auto;min-height:40px;padding:8px 16px;font-size:16px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--sh);border:2px solid var(--line);margin-block:12px}
+input{font:inherit;font-size:22px;width:100%;padding:14px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--fg);text-align:center}
+input:focus{outline:none;border-color:var(--p)}
+.center{text-align:center}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{min-width:0}
+.mascot{font-size:84px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+.logo{font-size:40px;font-weight:900;color:var(--p)}
+.dots{display:flex;gap:14px;justify-content:center;margin:14px 0}.dots i{width:22px;height:22px;border-radius:50%;border:3px solid var(--p);display:block}.dots i.on{background:var(--p)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:0 auto;direction:ltr}
+.pad button{background:var(--card);border:2px solid var(--line);border-radius:20px;font-size:30px;font-weight:900;height:68px;box-shadow:var(--sh)}
+.pad button:active{transform:translateY(2px);box-shadow:none}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+.avatar{font-size:64px;background:var(--card);border-radius:50%;width:110px;height:110px;display:grid;place-items:center;margin:8px auto;border:4px solid var(--p)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:16px;white-space:nowrap}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--p2),var(--gold));border-radius:9px;transition:width .4s}
+.unit{font-weight:900;color:var(--p2);margin:18px 0 6px;font-size:20px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.node{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 8px;text-align:center;box-shadow:var(--sh);position:relative}
+.node.lock{opacity:.5}.node.done{border-color:var(--gold)}.node .e{font-size:40px}.node .t{font-weight:700;font-size:16px;line-height:1.2}.stars{letter-spacing:2px}
+.big{font-size:110px;line-height:1.1;text-align:center}.word{font-size:44px;font-weight:900;direction:ltr;text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;font-size:60px;box-shadow:var(--sh);min-height:100px}
+.opt.t{font-size:26px;font-weight:900;direction:ltr}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--card))}
+.tiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:ltr;margin:12px 0}
+.tile{background:var(--p);color:#fff;border-radius:14px;width:54px;height:60px;font-size:30px;font-weight:900;box-shadow:var(--sh);text-transform:uppercase}
+.slot{border:3px dashed var(--line);border-radius:14px;width:54px;height:60px;display:grid;place-items:center;font-size:30px;font-weight:900;text-transform:uppercase}
+.fb{padding:14px;border-radius:18px;font-weight:900;margin-top:12px;text-align:center}.fb.ok{background:color-mix(in srgb,var(--ok) 25%,var(--card))}.fb.no{background:color-mix(in srgb,var(--bad) 22%,var(--card))}
+.note{font-size:15px;color:var(--mute)}
+.spk{background:var(--p2);color:#fff;border-radius:50%;width:76px;height:76px;font-size:34px;box-shadow:var(--sh);display:block;margin:10px auto}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#app>*{}
+.modal{position:fixed;inset:0;background:rgba(20,17,43,.55);display:grid;place-items:center;padding:16px;z-index:50;animation:enter .2s cubic-bezier(.16,1,.3,1) both}
+.mbox{background:var(--card);border-radius:24px;padding:22px;max-width:420px;width:100%;text-align:center;position:relative;box-shadow:0 24px 48px -16px rgba(0,0,0,.5)}
+.mx{position:absolute;top:12px;inset-inline-start:12px;font-size:20px;min-width:44px;min-height:44px}
+::selection{background:var(--p);color:#fff}
+:focus-visible{outline:3px solid var(--p2);outline-offset:3px}
+html{scrollbar-color:var(--p) var(--bg)}
+body{font-variant-numeric:tabular-nums}
+#app>*{animation:enter .3s cubic-bezier(.16,1,.3,1) both}
+@keyframes enter{from{opacity:.01;transform:translateY(12px)}}
+@keyframes pop{40%{transform:scale(1.08)}}
+.opt.right,.fb.ok{animation:pop .4s cubic-bezier(.16,1,.3,1)}
+.st{display:inline-block;animation:star .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes star{from{opacity:.01;transform:scale(.2) rotate(-40deg)}}
+.node,.opt,.btn{transition:transform .15s cubic-bezier(.16,1,.3,1),box-shadow .15s}
+@media (hover:hover){.node:hover:not(.lock),.opt:hover:not(:disabled){transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:16px}
+</style>
+<div id="app"></div>
+<script>
+/* ===== المحتوى ===== */
+const U=[
+{id:'letters',t:'الحروف والأصوات',L:[
+ {id:'l1',t:'A – F',e:'🍎',w:[['Apple','تفاحة','🍎'],['Banana','موزة','🍌'],['Cat','قطة','🐱'],['Dog','كلب','🐶'],['Egg','بيضة','🥚'],['Fish','سمكة','🐟']]},
+ {id:'l2',t:'G – L',e:'🍇',w:[['Grapes','عنب','🍇'],['Hat','قبعة','🎩'],['Ice cream','آيس كريم','🍦'],['Juice','عصير','🧃'],['Key','مفتاح','🔑'],['Lion','أسد','🦁']]},
+ {id:'l3',t:'M – R',e:'🌙',w:[['Moon','قمر','🌙'],['Nose','أنف','👃'],['Octopus','أخطبوط','🐙'],['Pizza','بيتزا','🍕'],['Queen','ملكة','👑'],['Rabbit','أرنب','🐰']]},
+ {id:'l4',t:'S – Z',e:'☀️',w:[['Sun','شمس','☀️'],['Tree','شجرة','🌳'],['Umbrella','مظلة','☂️'],['Van','شاحنة','🚐'],['Watch','ساعة يد','⌚'],['Zebra','حمار وحشي','🦓']]}]},
+{id:'colors',t:'الألوان',L:[
+ {id:'c1',t:'ألوان 1',e:'🎨',w:[['Red','أحمر','🔴'],['Blue','أزرق','🔵'],['Green','أخضر','🟢'],['Yellow','أصفر','🟡'],['Black','أسود','⚫'],['White','أبيض','⚪']]},
+ {id:'c2',t:'ألوان 2',e:'🌈',w:[['Orange','برتقالي','🟠'],['Purple','بنفسجي','🟣'],['Brown','بني','🟤'],['Red','أحمر','🔴'],['Blue','أزرق','🔵']]}]},
+{id:'numbers',t:'الأرقام',L:[
+ {id:'n1',t:'1 – 5',e:'🔢',w:[['One','واحد','1️⃣'],['Two','اثنان','2️⃣'],['Three','ثلاثة','3️⃣'],['Four','أربعة','4️⃣'],['Five','خمسة','5️⃣']]},
+ {id:'n2',t:'6 – 10',e:'🔟',w:[['Six','ستة','6️⃣'],['Seven','سبعة','7️⃣'],['Eight','ثمانية','8️⃣'],['Nine','تسعة','9️⃣'],['Ten','عشرة','🔟']]}]},
+{id:'morning',t:'روتين الصباح',L:[
+ {id:'m1',t:'أستيقظ',e:'⏰',w:[['Wake up','أستيقظ','⏰'],['Brush teeth','أنظف أسناني','🪥'],['Wash face','أغسل وجهي','🧼'],['Shower','أستحم','🚿']]},
+ {id:'m2',t:'أجهز',e:'🎒',w:[['Breakfast','فطور','🍳'],['Get dressed','ألبس ملابسي','👕'],['Bag','حقيبة','🎒'],['Bus','حافلة','🚌']]}]},
+{id:'shapes',t:'الأشكال',tip:'انظر حولك اليوم وسمِّ ٣ أشكال بالإنجليزي بصوت عالٍ.',L:[
+ {id:'sh1',t:'أشكال',e:'⭐',w:[['Circle','دائرة','⭕'],['Square','مربع','⬜'],['Star','نجمة','⭐'],['Heart','قلب','❤️'],['Triangle','مثلث','🔺']],ph:[['What shape is this?','ما هذا الشكل؟'],['It is a circle.','إنه دائرة.']],yt:'shapes song for kids'}]},
+{id:'home',t:'البيت',tip:'ضع ورقة صغيرة على الثلاجة مكتوب فيها fridge وعلى الباب door. كلما رأيتها اقرأها.',L:[
+ {id:'h1',t:'غرف البيت',e:'🏠',w:[['Kitchen','مطبخ','🍳'],['Bathroom','حمام','🛁'],['Bedroom','غرفة نوم','🛏️'],['Living room','غرفة جلوس','🛋️'],['Door','باب','🚪'],['Window','نافذة','🪟']],ph:[['This is the kitchen.','هذا هو المطبخ.'],['Close the door, please.','أغلق الباب من فضلك.'],['Go to your room.','اذهب إلى غرفتك.']],yt:'rooms of the house vocabulary'},
+ {id:'h2',t:'أشياء البيت',e:'💡',w:[['Chair','كرسي','🪑'],['TV','تلفاز','📺'],['Lamp','مصباح','💡'],['Mirror','مرآة','🪞'],['Fridge','ثلاجة','🧊']],ph:[['There is a lamp.','يوجد مصباح.'],['There are two chairs.','يوجد كرسيان.']],yt:'furniture vocabulary beginners'}]},
+{id:'animals',t:'الحيوانات',tip:'اعمل صوت حيوان وخلّ أحداً يخمّن: What animal says Meow؟',L:[
+ {id:'a1',t:'المزرعة',e:'🐮',w:[['Cow','بقرة','🐮'],['Horse','حصان','🐴'],['Sheep','خروف','🐑'],['Duck','بطة','🦆'],['Chicken','دجاجة','🐔'],['Pig','خنزير','🐷']],ph:[['What animal is this?','ما هذا الحيوان؟'],['What does it say?','ماذا يقول؟']],yt:'farm animals song for kids'},
+ {id:'a2',t:'الغابة',e:'🐘',w:[['Elephant','فيل','🐘'],['Giraffe','زرافة','🦒'],['Monkey','قرد','🐒'],['Bird','طائر','🐦'],['Bear','دب','🐻'],['Tiger','نمر','🐯']],ph:[['It is an elephant!','إنه فيل!'],['I like monkeys.','أحب القرود.']],yt:'wild animals names for kids'}]},
+{id:'food',t:'الأكل والمطعم',tip:'المرة القادمة في كافيه جرّب تطلب بجملة واحدة: One coffee, please.',L:[
+ {id:'f1',t:'الفطور',e:'🥛',w:[['Milk','حليب','🥛'],['Bread','خبز','🍞'],['Cheese','جبن','🧀'],['Water','ماء','💧'],['Spoon','ملعقة','🥄'],['Plate','صحن','🍽️']],ph:[['Do you want milk?','هل تريد حليباً؟'],['I want water, please.','أريد ماءً من فضلك.'],['It is yummy!','إنه لذيذ!']],yt:'breakfast vocabulary kids'},
+ {id:'f2',t:'المطعم',e:'🍔',w:[['Menu','قائمة الطعام','📋'],['Bill','الحساب','🧾'],['Coffee','قهوة','☕'],['Cake','كعكة','🍰'],['Burger','برجر','🍔'],['Waiter','نادل','🤵']],ph:[['A table for two, please.','طاولة لشخصين من فضلك.'],['I would like to order.','أريد أن أطلب.'],['Is it spicy?','هل هو حار؟'],['Can I have the bill?','هل أستطيع الحصول على الحساب؟']],yt:'ordering food in a restaurant slow English'}]},
+{id:'shop',t:'التسوق',tip:'غيّر لغة تطبيق التسوق في جوالك إلى الإنجليزي لتقرأ كلمات جديدة كل يوم.',L:[
+ {id:'s1',t:'في المتجر',e:'🛒',w:[['Cart','عربة تسوق','🛒'],['Money','مال','💵'],['Card','بطاقة','💳'],['Dress','فستان','👗'],['Shoes','حذاء','👟'],['Jacket','جاكيت','🧥']],ph:[['How much is this?','بكم هذا؟'],['Can I pay by card?','هل أستطيع الدفع بالبطاقة؟'],['Can I try this on?','هل أستطيع تجربته؟'],['I will take it.','سآخذه.']],yt:'shopping conversation slow English'}]},
+{id:'travel',t:'السفر',tip:'غيّر لغة خرائط Google إلى الإنجليزي لتسمع الاتجاهات كل يوم.',L:[
+ {id:'t1',t:'المطار والفندق',e:'✈️',w:[['Airport','مطار','✈️'],['Passport','جواز سفر','🛂'],['Luggage','حقائب','🧳'],['Hotel','فندق','🏨'],['Taxi','تاكسي','🚕'],['Train','قطار','🚆']],ph:[['Where is gate five?','أين البوابة خمسة؟'],['Turn left.','انعطف يساراً.'],['Go straight.','امشِ مباشرة.'],['What is the Wi-Fi password?','ما كلمة سر الواي فاي؟']],yt:'airport vocabulary beginners'}]},
+{id:'health',t:'الصحة',tip:'احفظ جملتين عن ظهر قلب: I need a doctor و I am allergic to... قد تحتاجهما يوماً.',L:[
+ {id:'hl1',t:'الجسم',e:'👁️',w:[['Eye','عين','👁️'],['Ear','أذن','👂'],['Hand','يد','✋'],['Mouth','فم','👄'],['Foot','قدم','🦶'],['Tooth','سن','🦷']],ph:[['My head hurts.','رأسي يؤلمني.'],['Open your mouth.','افتح فمك.']],yt:'body parts song for kids'},
+ {id:'hl2',t:'عند الطبيب',e:'🏥',w:[['Doctor','طبيب','🧑‍⚕️'],['Medicine','دواء','💊'],['Fever','حمى','🤒'],['Headache','صداع','🤕'],['Hospital','مستشفى','🏥'],['Ambulance','إسعاف','🚑']],ph:[['I need a doctor.','أحتاج طبيباً.'],['Call an ambulance!','اتصل بالإسعاف!'],['I am allergic to...','عندي حساسية من...']],yt:'at the doctor English conversation slow'}]},
+{id:'sport',t:'الرياضة والخارج',tip:'كلما خرجت مع العائلة استخدم ٣ جمل إنجليزية. التكرار اليومي أقوى من أي كتاب.',L:[
+ {id:'sp1',t:'نشاطات',e:'⚽',w:[['Swim','يسبح','🏊'],['Run','يركض','🏃'],['Football','كرة قدم','⚽'],['Park','حديقة','🏞️'],['Beach','شاطئ','🏖️'],['Bike','دراجة','🚲']],ph:[['Let us go to the park!','هيا نذهب إلى الحديقة!'],['Be careful!','انتبه!'],['It is your turn.','جاء دورك.']],yt:'sports and outdoor activities vocabulary'}]},
+{id:'family',t:'العائلة',tip:'عرّف أفراد عائلتك بالإنجليزي: This is my mother.',L:[
+ {id:'fa1',t:'العائلة',e:'👨‍👩‍👧',w:[['Mother','أم','👩'],['Father','أب','👨'],['Brother','أخ','👦'],['Sister','أخت','👧'],['Baby','طفل رضيع','👶'],['Grandmother','جدة','👵']],ph:[['This is my mother.','هذه أمي.'],['I have one sister.','عندي أخت واحدة.'],['I love my family.','أحب عائلتي.']],yt:'family members vocabulary for kids'}]},
+{id:'clothes',t:'الملابس',tip:'وأنت تلبس صباحاً قل أسماء ملابسك بالإنجليزي.',L:[
+ {id:'cl1',t:'ملابس',e:'👕',w:[['Shirt','قميص','👕'],['Pants','بنطال','👖'],['Socks','جوارب','🧦'],['Gloves','قفازات','🧤'],['Scarf','وشاح','🧣'],['Glasses','نظارة','👓']],ph:[['I am wearing a shirt.','أنا ألبس قميصاً.'],['Put on your jacket.','البس جاكيتك.']],yt:'clothes vocabulary for kids'}]},
+{id:'weather',t:'الطقس',tip:'قبل الخروج اسأل: What is the weather like?',L:[
+ {id:'w1',t:'الطقس',e:'🌧️',w:[['Rain','مطر','🌧️'],['Snow','ثلج','❄️'],['Cloud','سحابة','☁️'],['Wind','رياح','🌬️'],['Hot','حار','🔥'],['Cold','بارد','🥶']],ph:[['What is the weather like?','كيف الطقس؟'],['It is raining.','إنها تمطر.'],['It is cold today.','الجو بارد اليوم.']],yt:'weather vocabulary for kids'}]},
+{id:'school',t:'الدراسة',tip:'سمِّ ٣ أشياء على مكتبك بالإنجليزي.',L:[
+ {id:'sc1',t:'المدرسة',e:'🏫',w:[['Book','كتاب','📖'],['Pen','قلم حبر','🖊️'],['Pencil','قلم رصاص','✏️'],['Teacher','معلم','🧑‍🏫'],['School','مدرسة','🏫'],['Computer','حاسوب','💻']],ph:[['Open your book.','افتح كتابك.'],['I go to school.','أذهب إلى المدرسة.'],['Can you help me?','هل تستطيع مساعدتي؟']],yt:'school vocabulary for kids'}]},
+{id:'veg',t:'الخضار والفواكه',tip:'في السوبرماركت اقرأ أسماء الخضار والفواكه بالإنجليزي.',L:[
+ {id:'v1',t:'خضار وفواكه',e:'🍓',w:[['Strawberry','فراولة','🍓'],['Lemon','ليمون','🍋'],['Carrot','جزر','🥕'],['Potato','بطاطس','🥔'],['Tomato','طماطم','🍅'],['Cucumber','خيار','🥒']],ph:[['I like strawberries.','أحب الفراولة.'],['Two tomatoes, please.','حبتا طماطم من فضلك.']],yt:'fruits and vegetables vocabulary for kids'}]}];
+const PHX={m1:[['Wake up!','استيقظ!'],['Time for breakfast.','حان وقت الفطور.'],['Are you ready?','هل أنت جاهز؟'],['Let us go!','هيا بنا!']],c1:[['What color is this?','ما لون هذا؟'],['Good job!','أحسنت!']],n1:[['How many?','كم العدد؟'],['I have two cats.','عندي قطتان.']]};
+const YTX={l1:'ABC phonics song for kids',l2:'ABC phonics song for kids',l3:'ABC phonics song for kids',l4:'ABC phonics song for kids',c1:'colors song for kids',c2:'colors song for kids',n1:'numbers song 1 to 10 kids',n2:'numbers song 1 to 10 kids',m1:'morning routine vocabulary',m2:'morning routine vocabulary'};
+const TIPX={letters:'انطق الحرف مع الكلمة بصوت عالٍ ٣ مرات.',colors:'اسأل نفسك: What color is this? عن أي شيء حولك.',numbers:'عدّ بالإنجليزي أي شيء تراه اليوم.',morning:'كل صباح قل جملة واحدة بالإنجليزي: Wake up!'};
+U.forEach(u=>{u.tip=u.tip||TIPX[u.id]});
+const BASEL=U.flatMap(u=>u.L.map(l=>({...l,u:u.id,ut:u.t,tip:u.tip,ph:l.ph||PHX[l.id]||[],yt:l.yt||YTX[l.id]})));
+const byId=Object.fromEntries(BASEL.map(l=>[l.id,l]));
+const ORD=['l1','l2','l3','l4','c1','c2','n1','n2','m1','R1','m2','sh1','h1','h2','a1','a2','f1','f2','s1','R2','t1','hl1','hl2','sp1','fa1','cl1','w1','sc1','v1','R3'];
+const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'🏅',w:[],rv:1,u:'x',ph:[],tip:'المراجعة تثبّت الكلمات في الذاكرة. أعد المراجعة حتى تحصل على ٣ نجوم.'}:byId[id];return {...l,no:i+1}});
+const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق','الحياة اليومية'];
+const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
+const ytl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%253D%253D';
+const LET={l1:1,l2:1,l3:1,l4:1};
+const items=l=>l.w.map(([en,ar,em])=>({en,ar,em,k:en.toLowerCase()}));
+const ITEM={};ALL.forEach(l=>items(l).forEach(i=>ITEM[i.k]=i));
+const AV=['🦊','🐼','🦄','🐯','🐸','🐙','🦁','🐧','🐵','🚀','⚽','🌟'];
+const BADGES=[['first','🥇','أول درس'],['three','⭐','٣ نجوم'],['streak3','🔥','٣ أيام متتالية'],['five','🏆','٥ دروس'],['fixer','🛠️','صححت أخطاءك'],['st1','🥉','المرحلة ١'],['st2','🥈','المرحلة ٢'],['st3','🥇','المرحلة ٣']];
+const PRAISE=['ممتاز!','رائع!','أحسنت!','برافو!','عظيم!'];
+
+/* ===== الحالة والتخزين ===== */
+let db=null,tts=null,dict=null,me=null,meId=null,mode='local',unsub=null;
+const $=s=>document.querySelector(s);const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lid=n=>'n'+Array.from(new TextEncoder().encode(n.trim().toLowerCase().replace(/\s+/g,' '))).map(b=>b.toString(16).padStart(2,'0')).join('');
+const LS={g(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* مستخدمون مضافون مسبقاً (مرة واحدة فقط لكل جهاز، ولا يمس أي تقدم موجود) */
+(function(){try{if(LS.g('lr_seed'))return;const all=LS.g('lr_all')||{};[['Ali','⚽'],['Wateen','🦄']].forEach(([n,av])=>{const id=lid(n);if(!all[id])all[id]={name:n,pin:'1111',av,xp:0,streak:0,last:'',lessons:{},mistakes:{},badges:[],bank:[],rev:0}});LS.s('lr_all',all);LS.s('lr_seed',1)}catch(e){}})();
+/* ===== الحفظ السحابي (Firebase) ===== */
+const FBCFG={apiKey:"AIzaSyB0NGWzZnM6XQf-wqVwFQwUkc-xIZiOPV8",authDomain:"yalla-english-7a9e8.firebaseapp.com",projectId:"yalla-english-7a9e8",storageBucket:"yalla-english-7a9e8.firebasestorage.app",messagingSenderId:"818524128970",appId:"1:818524128970:web:6097a8f59db91ddcd6d633"};
+function cloudDb(){try{if(!window.firebase)return null;const app=firebase.apps.length?firebase.app():firebase.initializeApp(FBCFG);const fs=firebase.firestore(app);
+ const snap=s=>({exists:s.exists,data:()=>s.data()});
+ return{doc:p=>{const r=fs.doc(p);return{get:async()=>snap(await r.get()),set:d=>r.set(d),delete:()=>r.delete(),onSnapshot:cb=>r.onSnapshot(s=>cb(snap(s)),()=>{})}},
+  collection:p=>{const c=fs.collection(p);return{get:async()=>{const s=await c.get();return{docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}}}}}}catch(e){return null}}
+async function cloudSeed(){try{if(!db||db._local||LS.g('lr_cseed'))return;for(const [n,av] of [['Ali','⚽'],['Wateen','🦄']]){const id=lid(n),r=db.doc('learners/'+id),s=await r.get();if(!s.exists)await r.set({name:n,pin:'1111',av,xp:0,streak:0,last:'',lessons:{},mistakes:{},badges:[],bank:[],rev:0})}LS.s('lr_cseed',1)}catch(e){}}
+if(typeof claude==='undefined'){db=cloudDb();if(db)cloudSeed()}
+const today=()=>new Date().toISOString().slice(0,10);
+let chain=Promise.resolve();
+function save(){if(!me)return;me.rev=Date.now();const d=JSON.parse(JSON.stringify(me));
+ if(db)chain=chain.then(()=>db.doc('learners/'+meId).set(d)).catch(()=>{});
+ else{const a=LS.g('lr_all')||{};a[meId]=d;LS.s('lr_all',a)}}
+async function getL(id){if(db){try{const s=await db.doc('learners/'+id).get();return s.exists?JSON.parse(JSON.stringify(s.data())):null}catch(e){return null}}return(LS.g('lr_all')||{})[id]||null}
+async function parentPin(){if(db){try{const s=await db.doc('settings/parent').get();if(s.exists)return String(s.data().pin)}catch(e){}}return LS.g('lr_pp')||'1994'}
+const fresh=(name,pin,av)=>({name,pin,av,xp:0,streak:0,last:'',lessons:{},mistakes:{},badges:[],bank:[],rev:0});
+
+/* ===== الصوت ===== */
+function say(t){return new Promise(r=>{
+ const f=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.8;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(r,4000)}catch(e){r()}};
+ if(tts){tts.speak(t,{language:'en',rate:.85}).then(r,f)}else f()})}
+const canSpeak=()=>!!tts||('speechSynthesis' in window);
+function beep(ok){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?660:200;g.gain.value=.08;o.start();o.stop(c.currentTime+(ok?.15:.3))}catch(e){}}
+function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#ff4d8d','#6c3df5','#ffb800','#13b36b','#2bb0ff'];
+ for(let i=0;i<60;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%5];p.style.animationDelay=Math.random()*.6+'s';c.appendChild(p)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),3500)}
+
+/* ===== الدخول ===== */
+function viewLogin(msg){
+ app.innerHTML=`<div class="center"><div class="mascot">🦊</div><div class="logo">يلا إنجلش</div><p>اكتب اسمك لتبدأ</p>
+ <div class="card"><input id="nm" placeholder="الاسم" autocomplete="off" autocapitalize="off"><div id="who" style="min-height:130px"></div>
+ <button class="btn" id="go">التالي</button><p class="note" id="msg">${msg||''}</p></div>
+ <button class="btn alt sm" id="par">ولي الأمر</button><p class="note" id="mode"></p></div>`;
+ $('#mode').textContent=db?'':'وضع بدون مزامنة: التقدم يُحفظ على هذا الجهاز فقط';
+ let found=null,tm;
+ const chk=async()=>{const n=$('#nm').value.trim();if(!n){$('#who').innerHTML='';found=null;return}
+  found=await getL(lid(n));$('#who').innerHTML=found?`<div class="avatar">${found.av}</div><b>أهلاً ${esc(found.name)}!</b>`:'<p class="note">لم أجد هذا الاسم</p>'};
+ $('#nm').oninput=()=>{clearTimeout(tm);tm=setTimeout(chk,350)};
+ $('#go').onclick=async()=>{await chk();if(found)viewPin(found,lid($('#nm').value));else $('#msg').textContent='الاسم غير موجود. اطلب من ولي الأمر إضافتك.'};
+ $('#par').onclick=viewParentLogin}
+function pinPad(onDone,title){
+ let v='';app.innerHTML=title;const box=document.createElement('div');app.appendChild(box);
+ const draw=(sh)=>{box.innerHTML=`<div class="dots ${sh?'shake':''}">${[0,1,2,3].map(i=>`<i class="${i<v.length?'on':''}"></i>`).join('')}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+  box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;if(k==='⌫')v=v.slice(0,-1);else if(k!=='✓'&&v.length<4)v+=k;
+   if(v.length===4){const ok=await onDone(v);if(!ok){v='';draw(true);return}}else draw()})};draw()}
+function viewPin(l,id){pinPad(async v=>{if(v!==String(l.pin))return false;await enter(id);return true},
+ `<div class="center"><div class="avatar">${l.av}</div><h2>${esc(l.name)}</h2><p>اكتب رمزك السري</p><button class="btn alt sm" id="back">رجوع</button></div>`);
+ $('#back').onclick=()=>viewLogin()}
+async function enter(id){const l=await getL(id);meId=id;me=Object.assign(fresh('', '', '🦊'),l);LS.s('lr_me',id);
+ if(db){if(unsub)unsub();unsub=db.doc('learners/'+id).onSnapshot(s=>{if(s.exists&&me&&s.data().rev>me.rev&&!inLesson){me=Object.assign(me,JSON.parse(JSON.stringify(s.data())));if(cur==='home')viewHome()}})}
+ viewHome()}
+let cur='',inLesson=false;
+
+/* ===== ولي الأمر ===== */
+function viewParentLogin(){pinPad(async v=>{if(v!==await parentPin())return false;viewParent();return true},
+ `<div class="center"><div class="mascot">🔐</div><h2>رمز ولي الأمر</h2><button class="btn alt sm" id="back">رجوع</button></div>`);$('#back').onclick=()=>viewLogin()}
+async function viewParent(note){
+ let list=[];if(db){try{list=(await db.collection('learners').get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){}}else{const a=LS.g('lr_all')||{};list=Object.entries(a).map(([id,d])=>({id,...d}))}
+ let av=AV[0];
+ app.innerHTML=`<div class="top"><h2>لوحة ولي الأمر</h2><button class="btn alt sm" id="out">خروج</button></div><p class="note">${esc(note||'')}</p>
+ <div class="card"><h3>إضافة مستخدم</h3><input id="an" placeholder="الاسم" style="margin-bottom:10px"><input id="ap" inputmode="numeric" maxlength="4" placeholder="رمز من ٤ أرقام" style="margin-bottom:10px">
+ <div class="row" id="avs" style="justify-content:center;margin-bottom:10px">${AV.map(a=>`<button class="chip" data-a="${a}" style="font-size:28px">${a}</button>`).join('')}</div><button class="btn ok" id="add">إضافة</button></div>
+ <div class="card"><h3>المستخدمون (${list.length})</h3><table>${list.map(l=>`<tr><td style="font-size:28px">${l.av}</td><td>${esc(l.name)}</td><td>${(l.xp||0)} نقطة · ${Object.keys(l.lessons||{}).length} دروس</td><td><button class="btn bad sm" data-d="${l.id}">حذف</button></td></tr>`).join('')||'<tr><td>لا أحد بعد</td></tr>'}</table></div>
+ <div class="card"><h3>تغيير رمز ولي الأمر</h3><input id="pp" inputmode="numeric" maxlength="4" placeholder="رمز جديد" style="margin-bottom:10px"><button class="btn alt" id="spp">حفظ</button></div>`;
+ $('#out').onclick=()=>viewLogin();
+ document.querySelectorAll('#avs button').forEach(b=>b.onclick=()=>{av=b.dataset.a;document.querySelectorAll('#avs button').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--p)'});
+ $('#add').onclick=async()=>{const n=$('#an').value.trim(),p=$('#ap').value.trim();if(!n||!/^\d{4}$/.test(p))return viewParentNote('اكتب اسماً ورمزاً من ٤ أرقام');
+  const id=lid(n);if(await getL(id))return viewParentNote('الاسم موجود');const d=fresh(n,p,av);
+  try{if(db)await db.doc('learners/'+id).set(d);else{const a=LS.g('lr_all')||{};a[id]=d;LS.s('lr_all',a)}viewParent('تمت إضافة '+n)}catch(e){viewParentNote('تعذر الحفظ (صلاحيات)')}};
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='تأكيد؟';return}
+  try{if(db)await db.doc('learners/'+b.dataset.d).delete();else{const a=LS.g('lr_all')||{};delete a[b.dataset.d];LS.s('lr_all',a)}viewParent('تم الحذف')}catch(e){viewParentNote('تعذر الحذف')}});
+ $('#spp').onclick=async()=>{const p=$('#pp').value.trim();if(!/^\d{4}$/.test(p))return viewParentNote('٤ أرقام فقط');
+  try{if(db)await db.doc('settings/parent').set({pin:p});else LS.s('lr_pp',p);viewParent('تم تغيير الرمز')}catch(e){viewParentNote('تعذر التغيير (يحتاج صلاحية المحرر)')}}}
+function viewParentNote(m){const n=document.querySelector('.note');if(n)n.textContent=m}
+
+/* ===== الرئيسية ===== */
+const lvl=()=>Math.floor(me.xp/100)+1;
+function unlocked(i){return true}
+function viewHome(){cur='home';inLesson=false;
+ const mk=Object.keys(me.mistakes).filter(k=>me.mistakes[k]>0);
+ app.innerHTML=`<div class="top"><div class="row"><div style="font-size:44px">${me.av}</div><div><b>${esc(me.name)}</b><div class="note">المستوى ${lvl()}</div></div></div><button class="chip" id="lo">خروج</button></div>
+ <div class="card row" style="align-items:center"><div class="mascot" style="font-size:52px">🦊</div><div style="flex:1;min-width:0"><b>${me.streak>1?'🔥 سلسلة '+me.streak+' أيام':'يلا نتعلم اليوم!'} · ⭐ ${me.xp}</b>
+ <div class="note">أنهيت ${ALL.filter(l=>me.lessons[l.id]!=null).length} من ${TOTAL} درساً</div><div class="bar" style="margin-top:6px"><i style="width:${ALL.filter(l=>me.lessons[l.id]!=null).length/TOTAL*100}%"></i></div></div></div>
+ <button class="btn alt" id="bkv" style="margin-bottom:10px">📒 بنك الكلمات (${me.bank.length})</button>
+ ${mk.length?`<button class="btn" id="rev" style="background:var(--p2)">🛠️ راجع أخطاءك (${mk.length})</button>`:''}
+ ${[0,1,2].map(st=>{const ls=ALL.slice(st*10,st*10+10),dn=ls.filter(l=>me.lessons[l.id]!=null).length;return `<div class="unit">المرحلة ${st+1} · ${STG[st]} (${dn}/10)</div><div class="map">${ls.map(l=>{const i=l.no-1,sv=me.lessons[l.id];return `<button class="node ${sv?'done':''}" data-i="${i}"><div class="note" style="font-weight:900">${l.no}</div><div class="e">${l.e}</div><div class="t">${l.t}</div><div class="stars">${sv!=null?'★'.repeat(sv)+'☆'.repeat(3-sv):'&nbsp;'}</div></button>`}).join('')}</div>`}).join('')}
+ <div class="card note center">الدروس ٣١ إلى ٩٠ قادمة بعد تجربتك للدروس الأولى</div>
+ <div class="unit">الأوسمة</div><div class="row">${BADGES.map(b=>`<span class="chip" style="${me.badges.includes(b[0])?'':'opacity:.3'}" title="${b[2]}">${b[1]} ${b[2]}</span>`).join('')}</div>
+ <p class="note center" style="margin-top:24px">${db?'التقدم يُحفظ تلقائياً ويظهر على كل أجهزتك':'التقدم محفوظ على هذا الجهاز فقط'}</p>`;
+ $('#lo').onclick=()=>{if(unsub)unsub();unsub=null;me=null;viewLogin()};
+ document.querySelectorAll('.node').forEach(n=>n.onclick=()=>startLesson(ALL[+n.dataset.i]));
+ $('#bkv').onclick=viewBank;const r=$('#rev');if(r)r.onclick=()=>startLesson({id:'review',t:'مراجعة',w:mk.map(k=>[ITEM[k].en,ITEM[k].ar,ITEM[k].em]).slice(0,8),review:1,u:'x'})}
+
+function viewBank(){cur='bank';
+ app.innerHTML=`<div class="top"><h2>بنك الكلمات</h2><button class="btn alt sm" id="hb">رجوع</button></div>${me.bank.length?'':'<p class="note">فارغ. اضغط ＋ بجانب أي كلمة جديدة أثناء الدرس.</p>'}
+ ${me.bank.filter(k=>k[0]==='p'&&k[1]===':'&&PHR[k]).map(k=>`<div class="card row"><div style="flex:1"><b dir="ltr">${esc(PHR[k][0])}</b><div>${esc(PHR[k][1])}</div></div>${canSpeak()?`<button class="chip" data-sp="${esc(k)}">🔊</button>`:''}<button class="chip" data-r="${esc(k)}">حذف</button></div>`).join('')}
+ ${me.bank.map(k=>ITEM[k]).filter(Boolean).map(i=>`<div class="card row"><div style="font-size:44px">${i.em}</div><div style="flex:1"><b dir="ltr">${esc(i.en)}</b><div>${esc(i.ar)}</div></div>${canSpeak()?`<button class="chip" data-s="${i.k}">🔊</button>`:''}<button class="chip" data-r="${i.k}">حذف</button></div>`).join('')}`;
+ $('#hb').onclick=viewHome;document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>say(ITEM[b.dataset.s].en));document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>say(PHR[b.dataset.sp][0]));
+ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{me.bank=me.bank.filter(x=>x!==b.dataset.r);save();viewBank()})}
+/* ===== الدرس ===== */
+let S;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function startLesson(l){inLesson=true;cur='lesson';if(l.rv){const st=Math.floor((l.no-1)/10)*10,seen={};l.w=shuf(ALL.slice(st,l.no-1).filter(x=>!x.rv).flatMap(x=>x.w)).filter(w=>!seen[w[0]]&&(seen[w[0]]=1)).slice(0,8)}const its=items(l);
+ const pool=its.concat(shuf(ALL.filter(x=>x.u===l.u).flatMap(items)).filter(x=>!its.find(y=>y.k===x.k)),shuf(Object.values(ITEM)));
+ const ex=[];its.forEach(it=>{const types=['pick','match','type'];if(!/\s/.test(it.en)&&it.en.length<=8)types.push('arr');shuf(types).slice(0,2).forEach(t=>ex.push({t,it}))});
+ S={l,its,pool,ex:shuf(ex),i:0,ok:0,fail:0,lk:0};learn(0)}
+function exitBar(p){return `<div class="top"><button class="chip" id="x">✕</button><div class="bar" style="flex:1"><i style="width:${p}%"></i></div></div>`}
+function learn(n){if(n>=S.its.length)return S.l.yt?vstep():aftV();const it=S.its[n];
+ app.innerHTML=exitBar(n/S.its.length*100/2)+`<div class="card center"><div class="note">كلمة جديدة ${n+1}/${S.its.length}</div><div class="big">${it.em}</div><div class="word">${esc(it.en)}</div><h2>${esc(it.ar)}</h2>
+ ${canSpeak()?'<button class="spk" id="sp">🔊</button>':''}
+ <button class="btn alt sm" id="bk"></button> <button class="btn alt" id="mic" hidden style="margin-top:10px">🎤 قلها أنت</button><div id="sc"></div></div><div class="row"><button class="btn alt" id="pv" style="flex:1" ${n?'':'disabled'}>السابق</button><button class="btn" id="nx" style="flex:1">التالي</button></div>`;
+ const bk=$('#bk'),inb=()=>me.bank.includes(it.k),pb=()=>bk.textContent=inb()?'✓ في بنك الكلمات':'＋ أضف لبنك الكلمات';pb();
+ bk.onclick=()=>{if(inb())me.bank=me.bank.filter(x=>x!==it.k);else me.bank.push(it.k);pb();save()};$('#pv').onclick=()=>learn(n-1);
+ $('#x').onclick=viewHome;$('#nx').onclick=()=>learn(n+1);
+ const sp=$('#sp');if(sp){sp.onclick=()=>say(it.en);say(it.en)}
+ if(dict){$('#mic').hidden=false;$('#mic').onclick=()=>speakCheck(it)}}
+function speakCheck(it){let got='';const sc=$('#sc');
+ const u1=dict.onFinal(e=>{got+=e.text});const u2=dict.onState(async e=>{if(e.state==='idle'){u1();u2();
+  const g=got.toLowerCase().replace(/[^a-z ]/g,'').trim();const w=it.en.toLowerCase();
+  if(!g)sc.textContent='لم أسمعك، جرّب مرة ثانية';else if(g.includes(w))sc.innerHTML='<b style="color:var(--ok)">نطق ممتاز! 🌟</b>';else sc.innerHTML='قريب! سمعتك: <b dir="ltr">'+esc(g)+'</b> — استمع وكرر'}});
+ dict.start({language:'en'}).then(()=>{sc.textContent='تكلم الآن...';setTimeout(()=>dict.stop().catch(()=>{}),3500)}).catch(()=>{sc.textContent='الميكروفون غير متاح — اكتفِ بالاستماع والتكرار'})}
+function aftV(){return S.l.ph&&S.l.ph.length?phr():nextEx()}
+function vstep(){const l=S.l;
+ app.innerHTML=exitBar(50)+`<div class="card center"><div class="big" style="font-size:72px">${l.e||'▶️'}</div><h2>فيديو الدرس 🎬</h2><p class="note">شاهد فيديو قصير عن: <b dir="ltr">${esc(l.yt)}</b></p>
+ <a class="btn" id="yl" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${ytl(l.yt)}">▶️ شاهد على يوتيوب</a>
+ <a class="btn alt" id="yl2" style="display:block;text-decoration:none;text-align:center;margin-top:10px" target="_blank" rel="noopener" href="${ytl('BBC Learning English '+l.yt)}">➕ فيديو إضافي من BBC</a>
+ <p class="note">يفتح في تبويب جديد. بعد الفيديو ارجع هنا واضغط «متابعة».</p></div>
+ <div class="row"><button class="btn alt" id="pv" style="flex:1">السابق</button><button class="btn" id="nx" style="flex:1" disabled>متابعة</button></div>`;
+ $('#x').onclick=viewHome;$('#pv').onclick=()=>learn(S.its.length-1);$('#nx').onclick=aftV;
+ const go=()=>{$('#nx').disabled=false};$('#yl').onclick=go;$('#yl2').onclick=go}
+function bindVid(l){const b=document.querySelector('[data-vid]');if(b)b.onclick=()=>openVid(l)}
+function openVid(l){closeVid();const d=document.createElement('div');d.id='vid';d.className='modal';
+ d.innerHTML=`<div class="mbox" role="dialog" aria-label="فيديو"><button class="chip mx" id="vx" aria-label="إغلاق">✕</button><div class="big" style="font-size:72px">${l.e||'▶️'}</div><h3>فيديو قصير: ${esc(l.t)}</h3><p class="note" dir="ltr">${esc(l.yt)}</p>
+ <a class="btn" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${ytl(l.yt)}">▶️ شاهد على يوتيوب</a>
+ <p class="note">يفتح في تبويب جديد. بعد الفيديو ارجع إلى هذا التبويب.</p></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)closeVid()};$('#vx').onclick=closeVid;$('#vx').focus()}
+function closeVid(){const d=$('#vid');if(d)d.remove()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVid()});
+function phr(){const l=S.l;
+ app.innerHTML=exitBar(50)+`<h2 class="center">جمل جاهزة 💬</h2>${l.ph.map(([e,a],i)=>`<div class="card row"><div style="flex:1"><b dir="ltr" style="font-size:22px;display:block">${esc(e)}</b><div>${esc(a)}</div></div>${canSpeak()?`<button class="chip" data-s="${i}">🔊</button>`:''}<button class="chip" data-b="${i}"></button></div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn alt" id="pv" style="flex:1">السابق</button><button class="btn" id="nx" style="flex:1">ابدأ التمارين</button></div>`;
+ $('#x').onclick=viewHome;$('#pv').onclick=()=>l.yt?vstep():learn(S.its.length-1);$('#nx').onclick=()=>nextEx();
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>say(l.ph[b.dataset.s][0]));
+ document.querySelectorAll('[data-b]').forEach(b=>{const k='p:'+l.ph[b.dataset.b][0],p=()=>b.textContent=me.bank.includes(k)?'✓ في البنك':'＋ بنك';p();b.onclick=()=>{if(me.bank.includes(k))me.bank=me.bank.filter(x=>x!==k);else me.bank.push(k);p();save()}})}
+function nextEx(){if(S.i>=S.ex.length)return finish();const e=S.ex[S.i];({pick:exPick,match:exMatch,arr:exArr,type:exType})[e.t](e)}
+function head(){return exitBar(50+S.i/S.ex.length*50)+(S.i>0?'<button class="chip" id="pe" style="margin-top:8px">→ السابق</button>':'')}
+function bindPrev(){const p=$('#pe');if(p)p.onclick=()=>{S.i--;nextEx()}}
+function opts(it){const o=[it];for(const p of S.pool){if(o.length>=4)break;if(!o.find(x=>x.k===p.k)&&p.em!==it.em)o.push(p)}return shuf(o)}
+function answer(it,ok){const e=S.ex[S.i],again=e.done;e.done=1;if(again){}else if(ok){S.ok++;S.lk++;beep(1)}else{S.fail++;S.lk=0;beep(0);me.mistakes[it.k]=(me.mistakes[it.k]||0)+2}
+ if(!again&&ok&&me.mistakes[it.k])me.mistakes[it.k]=Math.max(0,me.mistakes[it.k]-1);
+ const f=document.createElement('div');f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?PRAISE[S.i%5]+' ✅':`الجواب: <b dir="ltr">${esc(it.en)}</b> ${it.em}`;
+ const last=S.i===S.ex.length-1,mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.style.marginTop='12px';b.textContent=t;b.onclick=fn;return b};
+ const nl=ALL[ALL.findIndex(a=>a.id===S.l.id)+1];
+ if(!last)app.append(f,mk('متابعة',ok?'ok':'',()=>{S.i++;nextEx()}));
+ else{app.append(f,mk('إنهاء القسم',ok?'ok':'',()=>finish()));if(nl&&!S.l.review)app.append(mk('القسم التالي','alt',()=>finish(nl)))}say(it.en);save()}
+function exPick(e){const it=e.it;app.innerHTML=head()+`<div class="card center"><p>استمع واختر الصورة</p>${canSpeak()?'<button class="spk" id="sp">🔊</button>':`<div class="word">${esc(it.en)}</div>`}</div><div class="opts">${opts(it).map(o=>`<button class="opt" data-k="${o.k}">${o.em}</button>`).join('')}</div>`;
+ $('#x').onclick=viewHome;bindPrev();const sp=$('#sp');if(sp){sp.onclick=()=>say(it.en);say(it.en)}pickBind(it)}
+function exMatch(e){const it=e.it;app.innerHTML=head()+`<div class="card center"><p>ما معنى هذه الكلمة؟</p><div class="word">${esc(it.en)}</div></div><div class="opts">${opts(it).map(o=>`<button class="opt" data-k="${o.k}">${o.em}</button>`).join('')}</div>`;$('#x').onclick=viewHome;bindPrev();pickBind(it)}
+function pickBind(it){document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.k===it.k;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===it.k)x.classList.add('right')});if(!ok)b.classList.add('wrong');answer(it,ok)})}
+function exArr(e){const it=e.it,w=it.en.toLowerCase();let pick=[];app.innerHTML=head()+`<div class="card center"><p>رتب الحروف</p><div class="big" style="font-size:70px">${it.em}</div><h3>${esc(it.ar)}</h3><div class="tiles" id="sl"></div></div><div class="tiles" id="tl"></div><button class="btn alt sm" id="rs">إعادة</button>`;
+ $('#x').onclick=viewHome;bindPrev();const lt=shuf(w.split('').map((c,i)=>({c,i})));
+ const draw=()=>{$('#sl').innerHTML=w.split('').map((_,i)=>`<div class="slot">${pick[i]?pick[i].c:''}</div>`).join('');$('#tl').innerHTML=lt.filter(t=>!pick.includes(t)).map(t=>`<button class="tile" data-i="${t.i}">${t.c}</button>`).join('');
+  document.querySelectorAll('#tl .tile').forEach(b=>b.onclick=()=>{pick.push(lt.find(t=>t.i==b.dataset.i));draw();if(pick.length===w.length){const ok=pick.map(t=>t.c).join('')===w;$('#tl').innerHTML='';$('#rs').remove();answer(it,ok)}})};
+ $('#rs').onclick=()=>{pick=[];draw()};draw()}
+function exType(e){const it=e.it;app.innerHTML=head()+`<div class="card center"><p>${canSpeak()?'استمع واكتب الكلمة':'اكتب الكلمة'}</p><div class="big" style="font-size:70px">${it.em}</div><h3>${esc(it.ar)}</h3>${canSpeak()?'<button class="spk" id="sp">🔊</button>':''}<p class="note">تلميح: تبدأ بحرف <b dir="ltr">${esc(it.en[0].toUpperCase())}</b></p>
+ <input id="ti" dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false"></div><button class="btn" id="ck">تحقق</button>`;
+ $('#x').onclick=viewHome;bindPrev();const sp=$('#sp');if(sp){sp.onclick=()=>say(it.en);say(it.en)}
+ const n=s=>s.toLowerCase().replace(/[^a-z]/g,'');$('#ck').onclick=()=>{const ok=n($('#ti').value)===n(it.en);$('#ti').disabled=true;$('#ck').remove();answer(it,ok)}}
+function finish(go){inLesson=false;const t=S.ok+S.fail,acc=t?S.ok/t:1,st=acc>=.9?3:acc>=.7?2:1;const l=S.l;
+ const xp=S.ok*5+st*10;me.xp+=xp;
+ if(!l.review){me.lessons[l.id]=Math.max(me.lessons[l.id]||0,st)}
+ const td=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(me.last!==td){me.streak=me.last===y?me.streak+1:1;me.last=td}
+ const add=b=>{if(!me.badges.includes(b))me.badges.push(b)};
+ add('first');if(st===3)add('three');if(me.streak>=3)add('streak3');if(Object.keys(me.lessons).length>=5)add('five');if(l.review&&acc>=.7)add('fixer');[0,1,2].forEach(k=>{if(ALL.slice(k*10,k*10+10).every(x=>me.lessons[x.id]!=null))add('st'+(k+1))});
+ save();if(go){startLesson(go);return}confetti();
+ const nl2=l.review?null:ALL[ALL.findIndex(a=>a.id===l.id)+1];
+ const qi=shuf(S.its).slice(0,3).map(i=>`<details class="card"><summary>${i.em} What is this? <span class="note">(ما هذا؟)</span></summary><b dir="ltr">${esc(i.en)}</b> — ${esc(i.ar)}</details>`);
+ const qp=shuf(l.ph||[]).slice(0,2).map(([e,a])=>`<details class="card"><summary>How do you say «${esc(a)}»؟</summary><b dir="ltr">${esc(e)}</b></details>`);
+ const quiz=(qi.length||qp.length)?`<div class="unit">🎯 كويز سريع (اضغط للجواب)</div>${qi.join('')}${qp.join('')}`:'';
+ app.innerHTML=`<div class="center"><div class="mascot">🦊</div><h1>${st===3?'مذهل!':st===2?'جيد جداً!':'أحسنت، كمّل!'}</h1><div class="big" style="font-size:64px">${[0,1,2].map(i=>`<span class="st" style="animation-delay:${.25+i*.18}s;${i<st?'color:var(--gold)':'opacity:.35'}">★</span>`).join('')}</div>
+ <div class="card"><div class="row" style="justify-content:space-around"><div><b>+${xp}</b><div class="note">نقطة</div></div><div><b>${S.ok}/${t}</b><div class="note">صحيحة</div></div><div><b>🔥 ${me.streak}</b><div class="note">أيام</div></div></div></div>
+ ${quiz}${l.tip?`<div class="card"><b>💡 نصيحة:</b> ${esc(l.tip)}</div>`:''}
+
+ ${nl2?'<button class="btn" id="nxl">القسم التالي</button><br><br>':''}<button class="btn alt" id="hm">الرئيسية</button><br><br><button class="btn alt" id="rp">أعد الدرس</button></div>`;
+ if(nl2)$('#nxl').onclick=()=>startLesson(nl2);
+ $('#hm').onclick=viewHome;$('#rp').onclick=()=>startLesson(l)}
+
+/* ===== التشغيل ===== */
+viewLogin();
+(async()=>{
+ const t=setTimeout(()=>{},10000);
+ try{db=await claude.use('db')}catch(e){}
+ if(!db){db=cloudDb();await cloudSeed()}
+ try{tts=await claude.use('tts')}catch(e){}
+ try{dict=await claude.use('dictation')}catch(e){}
+ clearTimeout(t);if(cur===''&&!me){const n=$('#mode');if(n)n.textContent=db?'':'وضع بدون مزامنة: التقدم يُحفظ على هذا الجهاز فقط'}
+})();
+</script>
+
+</body></html>
