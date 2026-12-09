@@ -129,7 +129,7 @@ const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'�
 const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق','الحياة اليومية'];
 const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
 const ytl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%253D%253D';
-const VID={l1:'ChqnN3cKzXQ',c1:'RjKN25fvp1c',c2:'Y2VAOHGUh00',n1:'HINKo5nW7ic',n2:'nqtN8JDbxjM',m1:'9auVW2V9MMw',m2:'KHzYOSmPHwQ',sh1:'8ncAY0UUq5s',h1:'jWclbZi78hU',h2:'_DhKMwLL-SM',a1:'mVqZgFy4bfI',a2:'JowCXIZvFBY',f1:'J9_Uknk4avE',f2:'IWMMkp35d6Y',s1:'_B3qKMsR5L0',hl1:'wrjq8KsR2wk',hl2:'n2_i937Lq_M',sp1:'KgCST4iZ9Nw',fa1:'aB7gmKmceIg',cl1:'AJw3cwavuD4',w1:'zf8rpMnCW_g',sc1:'Qr3bHzu2Q7I',v1:'qQH_-mg882g'};
+const VID={l1:'ChqnN3cKzXQ',c1:'RjKN25fvp1c',c2:'Y2VAOHGUh00',n1:'HINKo5nW7ic',n2:'nqtN8JDbxjM',m1:'9auVW2V9MMw',m2:'KHzYOSmPHwQ',sh1:'8ncAY0UUq5s',h1:'jWclbZi78hU',h2:'_DhKMwLL-SM',a1:'mVqZgFy4bfI',a2:'JowCXIZvFBY',f1:'J9_Uknk4avE',f2:'IWMMkp35d6Y',s1:'_B3qKMsR5L0',hl1:'wrjq8KsR2wk',hl2:'5xZYFPJ0fps',sp1:'KgCST4iZ9Nw',fa1:'aB7gmKmceIg',cl1:'AJw3cwavuD4',w1:'zf8rpMnCW_g',sc1:'Qr3bHzu2Q7I',v1:'qQH_-mg882g'};
 const vurl=l=>VID[l.id]?'https://www.youtube.com/watch?v='+VID[l.id]:ytl(l.yt);
 const LET={l1:1,l2:1,l3:1,l4:1};
 const items=l=>l.w.map(([en,ar,em])=>({en,ar,em,k:en.toLowerCase()}));
