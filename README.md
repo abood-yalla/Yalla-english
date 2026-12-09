@@ -17,6 +17,9 @@ Arabic-only English learning platform for A0 learners (about 15 years old). Less
 ## To continue in a new chat
 Clone this repo, open `index.html`, and continue from the "Planned" list below.
 
+## Ideas
+All ideas live in IDEAS.md. Add every new idea there immediately.
+
 ## Planned
 - Lesson number at the top of each lesson.
 - Pronunciation test (Chrome desktop and Android only).
