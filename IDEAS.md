@@ -37,6 +37,11 @@ Rule: every new idea is written here the moment it is mentioned, with its status
 - A personal user for the owner to browse the platform (the owner created his own user)
 - Reply to dialogues in the "how do you reply" style with more situations (28 now)
 
+## Found in earlier notes (check with the owner)
+- Merge the best ideas of the two earlier sites (the owner's own site and his daughter's) into this platform; the ideas themselves were not recorded here, so ask the owner which ones
+- Goal is A0 to A2 as a start; British pronunciation wanted (fallback voice is set to en-GB; the cloud voice is not guaranteed British)
+- Work on this site is kept in a separate chat; nothing is published without approval
+
 ## Rejected / rules
 - Do not use the ElevenLabs connector until the owner says OK
 - No pressure on the kids: ratings are optional, mistakes never block progress
