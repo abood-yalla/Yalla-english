@@ -129,6 +129,8 @@ const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'�
 const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق','الحياة اليومية'];
 const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
 const ytl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%253D%253D';
+const VID={l1:'ChqnN3cKzXQ',c1:'RjKN25fvp1c',c2:'Y2VAOHGUh00',n1:'HINKo5nW7ic',n2:'nqtN8JDbxjM',m1:'9auVW2V9MMw',m2:'KHzYOSmPHwQ',sh1:'8ncAY0UUq5s',h1:'jWclbZi78hU',h2:'_DhKMwLL-SM',a1:'mVqZgFy4bfI',a2:'JowCXIZvFBY',f1:'AVpvI6n8whw',f2:'Knvt7tcyzOE',s1:'_B3qKMsR5L0',hl1:'wrjq8KsR2wk',hl2:'n2_i937Lq_M',sp1:'KgCST4iZ9Nw',fa1:'aB7gmKmceIg',cl1:'AJw3cwavuD4',w1:'zf8rpMnCW_g',sc1:'Qr3bHzu2Q7I',v1:'qQH_-mg882g'};
+const vurl=l=>VID[l.id]?'https://www.youtube.com/watch?v='+VID[l.id]:ytl(l.yt);
 const LET={l1:1,l2:1,l3:1,l4:1};
 const items=l=>l.w.map(([en,ar,em])=>({en,ar,em,k:en.toLowerCase()}));
 const ITEM={};ALL.forEach(l=>items(l).forEach(i=>ITEM[i.k]=i));
@@ -268,7 +270,7 @@ function speakCheck(it){let got='';const sc=$('#sc');
 function aftV(){return S.l.ph&&S.l.ph.length?phr():nextEx()}
 function vstep(){const l=S.l;
  app.innerHTML=exitBar(50)+`<div class="card center"><div class="big" style="font-size:72px">${l.e||'▶️'}</div><h2>فيديو الدرس 🎬</h2><p class="note">شاهد فيديو قصير عن: <b dir="ltr">${esc(l.yt)}</b></p>
- <a class="btn" id="yl" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${ytl(l.yt)}">▶️ شاهد على يوتيوب</a>
+ <a class="btn" id="yl" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${vurl(l)}">▶️ شاهد على يوتيوب</a>
  <a class="btn alt" id="yl2" style="display:block;text-decoration:none;text-align:center;margin-top:10px" target="_blank" rel="noopener" href="${ytl('BBC Learning English '+l.yt)}">➕ فيديو إضافي من BBC</a>
  <p class="note">يفتح في تبويب جديد. بعد الفيديو ارجع هنا واضغط «متابعة».</p></div>
  <div class="row"><button class="btn alt" id="pv" style="flex:1">السابق</button><button class="btn" id="nx" style="flex:1" disabled>متابعة</button></div>`;
@@ -277,7 +279,7 @@ function vstep(){const l=S.l;
 function bindVid(l){const b=document.querySelector('[data-vid]');if(b)b.onclick=()=>openVid(l)}
 function openVid(l){closeVid();const d=document.createElement('div');d.id='vid';d.className='modal';
  d.innerHTML=`<div class="mbox" role="dialog" aria-label="فيديو"><button class="chip mx" id="vx" aria-label="إغلاق">✕</button><div class="big" style="font-size:72px">${l.e||'▶️'}</div><h3>فيديو قصير: ${esc(l.t)}</h3><p class="note" dir="ltr">${esc(l.yt)}</p>
- <a class="btn" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${ytl(l.yt)}">▶️ شاهد على يوتيوب</a>
+ <a class="btn" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${vurl(l)}">▶️ شاهد على يوتيوب</a>
  <p class="note">يفتح في تبويب جديد. بعد الفيديو ارجع إلى هذا التبويب.</p></div>`;
  document.body.appendChild(d);d.onclick=e=>{if(e.target===d)closeVid()};$('#vx').onclick=closeVid;$('#vx').focus()}
 function closeVid(){const d=$('#vid');if(d)d.remove()}
