@@ -260,12 +260,18 @@ function viewHome(){cur='home';inLesson=false;
  app.innerHTML=`<div class="top"><div class="row"><div style="font-size:44px">${me.av}</div><div><b>${esc(me.name)}</b><div class="note">المستوى ${lvl()}</div></div></div><button class="chip" id="lo">خروج</button></div>
  <div class="card row" style="align-items:center"><div class="mascot" style="font-size:52px">🦊</div><div style="flex:1;min-width:0"><b>${me.streak>1?'🔥 سلسلة '+me.streak+' أيام':'يلا نتعلم اليوم!'} · ⭐ ${me.xp}</b>
  <div class="note">أنهيت ${ALL.filter(l=>me.lessons[l.id]!=null).length} من ${TOTAL} درساً</div><div class="bar" style="margin-top:6px"><i style="width:${ALL.filter(l=>me.lessons[l.id]!=null).length/TOTAL*100}%"></i></div></div></div>
+ ${(()=>{const n=ALL.length,dn=ALL.filter(l=>me.lessons[l.id]!=null).length,pc=Math.round(dn/n*100),hue=Math.round(pc*1.2);
+ return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>مسارك: A0 ← A1</b><b style="font-size:22px;color:hsl(${hue},75%,42%)"><span dir="ltr">${pc}%</span></b></div>
+ <div class="bar" dir="ltr" style="height:20px;margin:10px 0 6px"><i style="width:${pc}%;background:linear-gradient(90deg,hsl(0,75%,55%),hsl(${hue},75%,45%))"></i></div>
+ <div class="row" style="justify-content:space-between" dir="ltr"><span class="note"><b>A0</b> مبتدئ</span><span class="note">${dn}/${n}</span><span class="note"><b>A1</b> أساسي</span></div>
+ <div class="note" style="margin-top:8px">🔒 المسار التالي A1 ← A2 يفتح بعد إكمال هذا المسار</div></div>`})()}
+ <div class="unit">🏅 أوسمتي (${BADGES.filter(b=>me.badges.includes(b[0])).length}/${BADGES.length})</div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px">${BADGES.map(b=>{const on=me.badges.includes(b[0]);return `<div style="aspect-ratio:1;border-radius:18px;border:2px solid ${on?'var(--gold)':'var(--line)'};background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;box-shadow:var(--sh);${on?'':'opacity:.35;filter:grayscale(1)'}"><div style="font-size:30px">${b[1]}</div><div style="font-size:11px;font-weight:700">${b[2]}</div></div>`}).join('')}</div>
  <button class="btn alt" id="bkv" style="margin-bottom:10px">📒 بنك الكلمات (${me.bank.length})</button>
  <button class="btn alt" id="chl" style="margin-bottom:10px">⏱️ تحدي الوقت · ٦٠ ثانية${me.best?' (رقمك '+me.best+')':''}</button>
  ${mk.length?`<button class="btn" id="rev" style="background:var(--p2)">🛠️ راجع أخطاءك (${mk.length})</button>`:''}
  ${[0,1,2].map(st=>{const ls=ALL.slice(st*10,st*10+10),dn=ls.filter(l=>me.lessons[l.id]!=null).length;return `<div class="unit">المرحلة ${st+1} · ${STG[st]} (${dn}/10)</div><div class="map">${ls.map(l=>{const i=l.no-1,sv=me.lessons[l.id];return `<button class="node ${sv?'done':''}" data-i="${i}"><div class="note" style="font-weight:900">${l.no}</div><div class="e">${l.e}</div><div class="t">${l.t}</div><div class="stars">${sv!=null?'★'.repeat(sv)+'☆'.repeat(3-sv):'&nbsp;'}</div></button>`}).join('')}</div>`}).join('')}
  <div class="card note center">الدروس ٣١ إلى ٩٠ قادمة بعد تجربتك للدروس الأولى</div>
- <div class="unit">الأوسمة</div><div class="row">${BADGES.map(b=>`<span class="chip" style="${me.badges.includes(b[0])?'':'opacity:.3'}" title="${b[2]}">${b[1]} ${b[2]}</span>`).join('')}</div>
  <p class="note center" style="margin-top:24px">${db?'التقدم يُحفظ تلقائياً ويظهر على كل أجهزتك':'التقدم محفوظ على هذا الجهاز فقط'}</p>`;
  $('#lo').onclick=()=>{if(unsub)unsub();unsub=null;me=null;viewLogin()};
  document.querySelectorAll('.node').forEach(n=>n.onclick=()=>startLesson(ALL[+n.dataset.i]));
