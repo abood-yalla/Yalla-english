@@ -21,3 +21,11 @@ Clone this repo, open `index.html`, and continue from the "Planned" list below.
 - Lesson number at the top of each lesson.
 - Pronunciation test (Chrome desktop and Android only).
 - Lessons 31-90.
+
+## Next session (agreed 2026-12-09)
+- Remove the top-of-page line "أنهيت X من 90 درسا".
+- End-of-lesson quiz (3 tap-to-reveal questions) is too long; user likes it but it duplicates the full test before it: remove or shorten.
+- Check lesson 11 title "أجهز" (m2): wording may be wrong, suggest a better Arabic title.
+- Collect Ali and Wateen feedback (lesson ratings are in the parent panel).
+- Still open: delete the nameless fox user; kids log out/in; airport/hotel video review by Abdullah.
+- Later: lesson number at top of lesson, pronunciation test, lessons 31-90, optional A1-to-A2 path.
