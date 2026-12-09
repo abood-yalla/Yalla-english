@@ -125,7 +125,7 @@ U.forEach(u=>{u.tip=u.tip||TIPX[u.id]});
 const BASEL=U.flatMap(u=>u.L.map(l=>({...l,u:u.id,ut:u.t,tip:u.tip,ph:l.ph||PHX[l.id]||[],yt:l.yt||YTX[l.id]})));
 const byId=Object.fromEntries(BASEL.map(l=>[l.id,l]));
 const ORD=['l1','l2','l3','l4','c1','c2','n1','n2','m1','R1','m2','sh1','h1','h2','a1','a2','f1','f2','s1','R2','t1','hl1','hl2','sp1','fa1','cl1','w1','sc1','v1','R3'];
-const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'🏅',w:[],rv:1,u:'x',ph:[],tip:'المراجعة تثبّت الكلمات في الذاكرة. أعد المراجعة حتى تحصل على ٣ نجوم.'}:byId[id];return {...l,no:i+1}});
+const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'🏅',w:[],rv:1,u:'x',ph:[],tip:'المراجعة تجمع كلمات وجمل الدروس السابقة وكلمات أخطأت فيها. أعدها حتى تحصل على ٣ نجوم.'}:byId[id];return {...l,no:i+1}});
 const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق','الحياة اليومية'];
 const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
 const ytl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%253D%253D';
@@ -249,10 +249,27 @@ function viewBank(){cur='bank';
 /* ===== الدرس ===== */
 let S;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function startLesson(l){inLesson=true;cur='lesson';if(l.rv){const st=Math.floor((l.no-1)/10)*10,seen={};l.w=shuf(ALL.slice(st,l.no-1).filter(x=>!x.rv).flatMap(x=>x.w)).filter(w=>!seen[w[0]]&&(seen[w[0]]=1)).slice(0,8)}const its=items(l);
+function preItems(l){const idx=ALL.findIndex(a=>a.id===l.id);if(idx<1)return[];const cur={};(l.w||[]).forEach(w=>cur[w[0].toLowerCase()]=1);
+ const prev=ALL.slice(0,idx).filter(x=>!x.rv),last=prev[prev.length-1],out=[],has=k=>out.find(o=>o.k===k)||cur[k],add=k=>{if(ITEM[k]&&!has(k)&&out.length<5)out.push(ITEM[k])};
+ Object.keys(me.mistakes).filter(k=>me.mistakes[k]>0).sort((a,b)=>me.mistakes[b]-me.mistakes[a]).slice(0,2).forEach(add);
+ shuf(me.bank.filter(k=>ITEM[k])).slice(0,1).forEach(add);
+ if(last)shuf(items(last)).forEach(i=>{if(out.length<4)add(i.k)});
+ shuf(prev.flatMap(items)).forEach(i=>add(i.k));return out}
+function startLesson(l){inLesson=true;cur='lesson';
+ if(l.rv){const st=Math.floor((l.no-1)/10)*10,seen={},prev=ALL.slice(st,l.no-1).filter(x=>!x.rv);
+  l.w=shuf(prev.flatMap(x=>x.w)).filter(w=>!seen[w[0]]&&(seen[w[0]]=1)).slice(0,8);
+  Object.keys(me.mistakes).filter(k=>me.mistakes[k]>0&&ITEM[k]&&!seen[ITEM[k].en]).sort((a,b)=>me.mistakes[b]-me.mistakes[a]).slice(0,3).forEach(k=>{const i=ITEM[k];seen[i.en]=1;l.w.push([i.en,i.ar,i.em])});
+  l.prs=shuf(prev.flatMap(x=>x.ph||[]))}
+ const its=items(l);
  const pool=its.concat(shuf(ALL.filter(x=>x.u===l.u).flatMap(items)).filter(x=>!its.find(y=>y.k===x.k)),shuf(Object.values(ITEM)));
- const ex=[];its.forEach(it=>{const types=['pick','match','type'];if(!/\s/.test(it.en)&&it.en.length<=8)types.push('arr');shuf(types).slice(0,2).forEach(t=>ex.push({t,it}))});
- S={l,its,pool,ex:shuf(ex),i:0,ok:0,fail:0,lk:0};learn(0)}
+ const ex=[];
+ if(l.rv){its.forEach(it=>{const t=['pick','match','type'];if(!/\s/.test(it.en)&&it.en.length<=8)t.push('arr');ex.push({t:shuf(t)[0],it})});
+  const ps=l.prs||[];ps.slice(0,3).forEach(p=>ex.push({t:'phr',p}));ps.slice(3).filter(p=>{const n=p[0].split(' ').length;return n>=3&&n<=7}).slice(0,2).forEach(p=>ex.push({t:'ord',p}))}
+ else its.forEach(it=>{const types=['pick','match','type'];if(!/\s/.test(it.en)&&it.en.length<=8)types.push('arr');shuf(types).slice(0,2).forEach(t=>ex.push({t,it}))});
+ const real={l,its,pool,ex:shuf(ex),i:0,ok:0,fail:0,lk:0};S=real;
+ const pre=(l.rv||l.review)?[]:preItems(l);
+ if(pre.length){S={l:{id:'pre',t:'مراجعة سريعة',review:1,u:'x',ph:[]},its:pre,pool:shuf(Object.values(ITEM)),ex:shuf(pre.map(it=>({t:Math.random()<.5?'pick':'match',it}))),i:0,ok:0,fail:0,lk:0,pre:()=>{S=real;learn(0)}};nextEx();return}
+ learn(0)}
 function exitBar(p){return `<div class="top"><button class="chip" id="x">✕</button><div class="bar" style="flex:1"><i style="width:${p}%"></i></div></div>`}
 function learn(n){if(n>=S.its.length)return S.l.yt?vstep():aftV();const it=S.its[n];
  app.innerHTML=exitBar(n/S.its.length*100/2)+`<div class="card center"><div class="note">كلمة جديدة ${n+1}/${S.its.length}</div><div class="big">${it.em}</div><div class="word">${esc(it.en)}</div><h2>${esc(it.ar)}</h2>
@@ -276,7 +293,7 @@ function vstep(){const l=S.l;
  <p class="note">يفتح في تبويب جديد. بعد الفيديو ارجع هنا واضغط «متابعة».</p></div>
  <div class="row"><button class="btn alt" id="pv" style="flex:1">السابق</button><button class="btn" id="nx" style="flex:1" disabled>متابعة</button></div>`;
  $('#x').onclick=viewHome;$('#pv').onclick=()=>learn(S.its.length-1);$('#nx').onclick=aftV;
- const go=()=>{$('#nx').disabled=false};$('#yl').onclick=go;$('#yl2').onclick=go}
+ const go=()=>{$('#nx').disabled=false};document.querySelectorAll('#yl,#yl3').forEach(a=>a.onclick=go)}
 function bindVid(l){const b=document.querySelector('[data-vid]');if(b)b.onclick=()=>openVid(l)}
 function openVid(l){closeVid();const d=document.createElement('div');d.id='vid';d.className='modal';
  d.innerHTML=`<div class="mbox" role="dialog" aria-label="فيديو"><button class="chip mx" id="vx" aria-label="إغلاق">✕</button><div class="big" style="font-size:72px">${l.e||'▶️'}</div><h3>فيديو قصير: ${esc(l.t)}</h3><p class="note" dir="ltr">${esc(l.yt)}</p>
@@ -291,21 +308,33 @@ function phr(){const l=S.l;
  $('#x').onclick=viewHome;$('#pv').onclick=()=>l.yt?vstep():learn(S.its.length-1);$('#nx').onclick=()=>nextEx();
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>say(l.ph[b.dataset.s][0]));
  document.querySelectorAll('[data-b]').forEach(b=>{const k='p:'+l.ph[b.dataset.b][0],p=()=>b.textContent=me.bank.includes(k)?'✓ في البنك':'＋ بنك';p();b.onclick=()=>{if(me.bank.includes(k))me.bank=me.bank.filter(x=>x!==k);else me.bank.push(k);p();save()}})}
-function nextEx(){if(S.i>=S.ex.length)return finish();const e=S.ex[S.i];({pick:exPick,match:exMatch,arr:exArr,type:exType})[e.t](e)}
-function head(){return exitBar(50+S.i/S.ex.length*50)+(S.i>0?'<button class="chip" id="pe" style="margin-top:8px">→ السابق</button>':'')}
+function nextEx(){if(S.i>=S.ex.length)return finish();const e=S.ex[S.i];({pick:exPick,match:exMatch,arr:exArr,type:exType,phr:exPhr,ord:exOrd})[e.t](e)}
+function head(){return exitBar(S.pre?S.i/S.ex.length*100:50+S.i/S.ex.length*50)+(S.pre?'<div class="center note">⚡ مراجعة سريعة قبل الدرس</div>':'')+(S.i>0?'<button class="chip" id="pe" style="margin-top:8px">→ السابق</button>':'')}
 function bindPrev(){const p=$('#pe');if(p)p.onclick=()=>{S.i--;nextEx()}}
 function opts(it){const o=[it];for(const p of S.pool){if(o.length>=4)break;if(!o.find(x=>x.k===p.k)&&p.em!==it.em)o.push(p)}return shuf(o)}
-function answer(it,ok){const e=S.ex[S.i],again=e.done;e.done=1;if(again){}else if(ok){S.ok++;S.lk++;beep(1)}else{S.fail++;S.lk=0;beep(0);me.mistakes[it.k]=(me.mistakes[it.k]||0)+2}
+function answer(it,ok){const e=S.ex[S.i],again=e.done;e.done=1;if(again){}else if(ok){S.ok++;S.lk++;beep(1)}else{S.fail++;S.lk=0;beep(0);if(ITEM[it.k])me.mistakes[it.k]=(me.mistakes[it.k]||0)+2}
  if(!again&&ok&&me.mistakes[it.k])me.mistakes[it.k]=Math.max(0,me.mistakes[it.k]-1);
  const f=document.createElement('div');f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?PRAISE[S.i%5]+' ✅':`الجواب: <b dir="ltr">${esc(it.en)}</b> ${it.em}`;
  const last=S.i===S.ex.length-1,mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.style.marginTop='12px';b.textContent=t;b.onclick=fn;return b};
  const nl=ALL[ALL.findIndex(a=>a.id===S.l.id)+1];
  if(!last)app.append(f,mk('متابعة',ok?'ok':'',()=>{S.i++;nextEx()}));
+ else if(S.pre)app.append(f,mk('ابدأ الدرس ▶️','ok',()=>S.pre()));
  else{app.append(f,mk('إنهاء القسم',ok?'ok':'',()=>finish()));if(nl&&!S.l.review)app.append(mk('القسم التالي','alt',()=>finish(nl)))}say(it.en);save()}
 function exPick(e){const it=e.it;app.innerHTML=head()+`<div class="card center"><p>استمع واختر الصورة</p>${canSpeak()?'<button class="spk" id="sp">🔊</button>':`<div class="word">${esc(it.en)}</div>`}</div><div class="opts">${opts(it).map(o=>`<button class="opt" data-k="${o.k}">${o.em}</button>`).join('')}</div>`;
  $('#x').onclick=viewHome;bindPrev();const sp=$('#sp');if(sp){sp.onclick=()=>say(it.en);say(it.en)}pickBind(it)}
 function exMatch(e){const it=e.it;app.innerHTML=head()+`<div class="card center"><p>ما معنى هذه الكلمة؟</p><div class="word">${esc(it.en)}</div></div><div class="opts">${opts(it).map(o=>`<button class="opt" data-k="${o.k}">${o.em}</button>`).join('')}</div>`;$('#x').onclick=viewHome;bindPrev();pickBind(it)}
 function pickBind(it){document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.k===it.k;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===it.k)x.classList.add('right')});if(!ok)b.classList.add('wrong');answer(it,ok)})}
+function exPhr(e){const [en,ar]=e.p,it={en,ar,em:'💬',k:'p:'+en};
+ const o=shuf([[en,ar]].concat(shuf(Object.values(PHR).filter(x=>x[0]!==en)).slice(0,3)));
+ app.innerHTML=head()+`<div class="card center"><p>كيف تقول بالإنجليزي؟</p><h2>${esc(ar)}</h2></div><div class="opts" style="grid-template-columns:1fr">${o.map(x=>`<button class="opt" dir="ltr" style="font-size:20px;min-height:60px" data-k="${esc(x[0])}">${esc(x[0])}</button>`).join('')}</div>`;
+ $('#x').onclick=viewHome;bindPrev();
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.k===en;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===en)x.classList.add('right')});if(!ok)b.classList.add('wrong');answer(it,ok)})}
+function exOrd(e){const [en,ar]=e.p,it={en,ar,em:'💬',k:'p:'+en},ws=en.replace(/[.?!,]/g,'').split(' ').filter(Boolean),tgt=ws.join(' ');let pick=[];const tl=shuf(ws.map((w,i)=>({w,i})));
+ app.innerHTML=head()+`<div class="card center"><p>رتّب الكلمات لتكوّن الجملة</p><h3>${esc(ar)}</h3><div id="sl" dir="ltr" style="min-height:44px;font-size:22px;font-weight:700"></div></div><div class="tiles" id="tl"></div><button class="btn alt sm" id="rs">إعادة</button>`;
+ $('#x').onclick=viewHome;bindPrev();
+ const draw=()=>{$('#sl').textContent=pick.map(t=>t.w).join(' ');$('#tl').innerHTML=tl.filter(t=>!pick.includes(t)).map(t=>`<button class="tile" style="width:auto;padding:0 14px;font-size:22px;text-transform:none" data-i="${t.i}">${esc(t.w)}</button>`).join('');
+  document.querySelectorAll('#tl .tile').forEach(b=>b.onclick=()=>{pick.push(tl.find(t=>t.i==b.dataset.i));draw();if(pick.length===ws.length){const ok=pick.map(t=>t.w).join(' ')===tgt;$('#tl').innerHTML='';$('#rs').remove();answer(it,ok)}})};
+ $('#rs').onclick=()=>{pick=[];draw()};draw()}
 function exArr(e){const it=e.it,w=it.en.toLowerCase();let pick=[];app.innerHTML=head()+`<div class="card center"><p>رتب الحروف</p><div class="big" style="font-size:70px">${it.em}</div><h3>${esc(it.ar)}</h3><div class="tiles" id="sl"></div></div><div class="tiles" id="tl"></div><button class="btn alt sm" id="rs">إعادة</button>`;
  $('#x').onclick=viewHome;bindPrev();const lt=shuf(w.split('').map((c,i)=>({c,i})));
  const draw=()=>{$('#sl').innerHTML=w.split('').map((_,i)=>`<div class="slot">${pick[i]?pick[i].c:''}</div>`).join('');$('#tl').innerHTML=lt.filter(t=>!pick.includes(t)).map(t=>`<button class="tile" data-i="${t.i}">${t.c}</button>`).join('');
