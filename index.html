@@ -130,7 +130,7 @@ const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق
 const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
 const ytl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%253D%253D';
 const VID={l1:'ChqnN3cKzXQ',l2:'AA5hOCxlRaI',l3:'vcMmiR7jWQc',l4:'z2MEydvTHKA',c1:'RjKN25fvp1c',c2:'Y2VAOHGUh00',n1:'HINKo5nW7ic',n2:'nqtN8JDbxjM',m1:'9auVW2V9MMw',m2:'KHzYOSmPHwQ',sh1:'8ncAY0UUq5s',h1:'jWclbZi78hU',h2:'_DhKMwLL-SM',a1:'mVqZgFy4bfI',a2:'JowCXIZvFBY',f1:'J9_Uknk4avE',f2:'IWMMkp35d6Y',s1:'_B3qKMsR5L0',hl1:'wrjq8KsR2wk',hl2:'5xZYFPJ0fps',t1:'GEvSUrPpftw',sp1:'KgCST4iZ9Nw',fa1:'aB7gmKmceIg',cl1:'AJw3cwavuD4',w1:'zf8rpMnCW_g',sc1:'Qr3bHzu2Q7I',v1:'qQH_-mg882g'};
-const VID2={t1:'gr75FmbDJlI'};
+const VID2={l1:'3r8aK3RK-1o',l2:'7RJF2O49jl8',l3:'tUj_x0Ho3zA',l4:'4UtA0A5cpFI',c1:'I6VAGXtZS90',c2:'aH31Tw_AGTE',n1:'oJgaTEsRa-w',n2:'ahdWZZjN2DE',m1:'TEbhMQSWTY8',m2:'YKxuh6nm9KQ',sh1:'6eYb-d9e8Aw',h1:'cRSAWhEpSwc',h2:'VgjxZ7-ZM_Q',a1:'azqPpyjnaVs',a2:'KQt3jVyME-k',f1:'tz7wM03Nsy8',f2:'49QFHWIky-k',s1:'P5Vi4j1F4sE',t1:'gr75FmbDJlI',hl1:'uG31NUU-uvU',hl2:'gWcatCBc0YM',sp1:'tZdNh5p0WBw',fa1:'8tZsPvh2dJI',cl1:'Y3TY4sYEWD0',w1:'nQLoh9PvJ8g',sc1:'CAG-abxwBH4',v1:'0lZZOMYR8g8'};
 const vurl=l=>VID[l.id]?'https://www.youtube.com/watch?v='+VID[l.id]:ytl(l.yt);
 const LET={l1:1,l2:1,l3:1,l4:1};
 const items=l=>l.w.map(([en,ar,em])=>({en,ar,em,k:en.toLowerCase()}));
@@ -272,8 +272,7 @@ function aftV(){return S.l.ph&&S.l.ph.length?phr():nextEx()}
 function vstep(){const l=S.l;
  app.innerHTML=exitBar(50)+`<div class="card center"><div class="big" style="font-size:72px">${l.e||'▶️'}</div><h2>فيديو الدرس 🎬</h2><p class="note">شاهد فيديو قصير عن: <b dir="ltr">${esc(l.yt)}</b></p>
  <a class="btn" id="yl" style="display:block;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="${vurl(l)}">▶️ شاهد على يوتيوب</a>
- ${VID2[l.id]?`<a class="btn alt" id="yl3" style="display:block;text-decoration:none;text-align:center;margin-top:10px" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${VID2[l.id]}">🏨 فيديو الفندق</a>`:''}
- <a class="btn alt" id="yl2" style="display:block;text-decoration:none;text-align:center;margin-top:10px" target="_blank" rel="noopener" href="${ytl('BBC Learning English '+l.yt)}">➕ فيديو إضافي من BBC</a>
+ ${VID2[l.id]?`<a class="btn alt" id="yl3" style="display:block;text-decoration:none;text-align:center;margin-top:10px" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${VID2[l.id]}">${l.id==='t1'?'🏨 فيديو الفندق':'➕ فيديو آخر'}</a>`:''}
  <p class="note">يفتح في تبويب جديد. بعد الفيديو ارجع هنا واضغط «متابعة».</p></div>
  <div class="row"><button class="btn alt" id="pv" style="flex:1">السابق</button><button class="btn" id="nx" style="flex:1" disabled>متابعة</button></div>`;
  $('#x').onclick=viewHome;$('#pv').onclick=()=>learn(S.its.length-1);$('#nx').onclick=aftV;
