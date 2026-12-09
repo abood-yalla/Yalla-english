@@ -128,6 +128,36 @@ const ORD=['l1','l2','l3','l4','c1','c2','n1','n2','m1','R1','m2','sh1','h1','h2
 const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'🏅',w:[],rv:1,u:'x',ph:[],tip:'المراجعة تجمع كلمات وجمل الدروس السابقة وكلمات أخطأت فيها. أعدها حتى تحصل على ٣ نجوم.'}:byId[id];return {...l,no:i+1}});
 const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق','الحياة اليومية'];
 const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
+const SIT=[
+['l2','صديقك سألك: How are you؟ ماذا ترد؟','I am fine, thank you.',['Goodbye.','Good night.','Sorry.']],
+['l2','تعرفت على شخص جديد. ماذا تقول له؟','Nice to meet you.',['Good night.','I am fine, thank you.','Please.']],
+['l2','أعطاك صديقك هدية. ماذا تقول؟','Thank you.',['Sorry.','Goodbye.','Good morning.']],
+['l2','تقول اسمك لشخص جديد.','Hello, my name is Ali.',['How are you?','Good night.','Thank you.']],
+['l3','سألك أحدهم: What day is it today؟ واليوم الجمعة. ماذا ترد؟','It is Friday.',['It is December.','I like summer.','See you on Monday.']],
+['l4','سألك أحدهم: What month is it؟ والشهر ديسمبر. ماذا ترد؟','It is December.',['It is Friday.','I like summer.','Hello, my name is Ali.']],
+['c1','تريد أن تسأل عن لون شيء.','What color is this?',['What shape is this?','How many?','What animal is this?']],
+['n1','تريد أن تسأل عن العدد.','How many?',['What color is this?','How much is this?','What shape is this?']],
+['m1','تريد أن توقظ أخاك من النوم.','Wake up!',['Time for breakfast.','Are you ready?','Good night.']],
+['sh1','ترى شكلاً وتريد أن تعرف اسمه.','What shape is this?',['What animal is this?','How much is this?','What day is it today?']],
+['h1','تعرّف ضيفك على المطبخ.','This is the kitchen.',['Go to your room.','Turn left.','I go to school.']],
+['a1','ترى حيواناً وتريد أن تعرف اسمه.','What animal is this?',['What shape is this?','What color is this?','How many?']],
+['f1','أنت عطشان وتريد ماءً.','I want water, please.',['Do you want milk?','It is yummy!','Is it spicy?']],
+['f2','أنت في المطعم وتريد طاولة لشخصين.','A table for two, please.',['Can I have the bill?','I will take it.','How much is this?']],
+['f2','انتهيت من الأكل وتريد الحساب.','Can I have the bill?',['A table for two, please.','I would like to order.','Is it spicy?']],
+['s1','تريد أن تعرف سعر شيء في المتجر.','How much is this?',['I will take it.','Can I pay by card?','Is it spicy?']],
+['s1','أعجبك الشيء وقررت أن تشتريه.','I will take it.',['How much is this?','Turn left.','Close the door, please.']],
+['t1','تبحث عن البوابة رقم خمسة في المطار.','Where is gate five?',['Turn left.','Go straight.','What is the weather like?']],
+['t1','أنت في الفندق وتريد كلمة سر الواي فاي.','What is the Wi-Fi password?',['Where is gate five?','How much is this?','Go to your room.']],
+['hl1','رأسك يؤلمك. ماذا تقول؟','My head hurts.',['Open your mouth.','It is cold today.','I go to school.']],
+['hl2','أنت مريض وتحتاج مساعدة طبية.','I need a doctor.',['Open your book.','Turn left.','It is your turn.']],
+['sp1','تقترح على أصدقائك الذهاب إلى الحديقة.','Let us go to the park!',['It is your turn.','I go to school.','Close the door, please.']],
+['fa1','تعرّف صديقك على أمك.','This is my mother.',['I have one sister.','Open your book.','Turn left.']],
+['cl1','الجو بارد وتقول لأخيك أن يلبس جاكيته.','Put on your jacket.',['I am wearing a shirt.','Open your mouth.','Close the door, please.']],
+['w1','تريد أن تسأل كيف الطقس.','What is the weather like?',['What day is it today?','What month is it?','How much is this?']],
+['w1','الجو بارد جداً اليوم. ماذا تقول؟','It is cold today.',['It is raining.','It is Friday.','I like summer.']],
+['sc1','المعلم يريد منك أن تفتح الكتاب.','Open your book.',['Close the door, please.','Go to your room.','Turn left.']],
+['sc1','أنت تحتاج مساعدة من زميلك.','Can you help me?',['It is your turn.','I go to school.','Put on your jacket.']],
+['v1','تطلب حبتين من الطماطم في السوق.','Two tomatoes, please.',['I like strawberries.','I want water, please.','Is it spicy?']]];
 const ytl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%253D%253D';
 const VID={l1:'ChqnN3cKzXQ',l2:'AA5hOCxlRaI',l3:'vcMmiR7jWQc',l4:'z2MEydvTHKA',c1:'RjKN25fvp1c',c2:'Y2VAOHGUh00',n1:'HINKo5nW7ic',n2:'Tp6MdhxD6o4',m1:'9auVW2V9MMw',m2:'KHzYOSmPHwQ',sh1:'8ncAY0UUq5s',h1:'jWclbZi78hU',h2:'_DhKMwLL-SM',a1:'mVqZgFy4bfI',a2:'JowCXIZvFBY',f1:'J9_Uknk4avE',f2:'IWMMkp35d6Y',s1:'_B3qKMsR5L0',hl1:'wrjq8KsR2wk',hl2:'5xZYFPJ0fps',t1:'GEvSUrPpftw',sp1:'KgCST4iZ9Nw',fa1:'aB7gmKmceIg',cl1:'AJw3cwavuD4',w1:'zf8rpMnCW_g',sc1:'Qr3bHzu2Q7I',v1:'qQH_-mg882g'};
 const VID2={l1:'3r8aK3RK-1o',l2:'7RJF2O49jl8',l3:'tUj_x0Ho3zA',l4:'4UtA0A5cpFI',c1:'I6VAGXtZS90',c2:'3Sq8ibmgmS8',n1:'oJgaTEsRa-w',n2:'5hfMwMvqBS0',m1:'TEbhMQSWTY8',m2:'1GDFa-nEzlg',sh1:'6eYb-d9e8Aw',h1:'cRSAWhEpSwc',h2:'ldvRv2GRTtE',a1:'azqPpyjnaVs',a2:'KQt3jVyME-k',f1:'kWnrd8wG5tk',f2:'49QFHWIky-k',s1:'kd8o_DTCs6o',t1:'gr75FmbDJlI',hl1:'uG31NUU-uvU',hl2:'IDxP_0JebPM',sp1:'xYGlhOR86mM',fa1:'-1LdfgoKmVA',cl1:'ckpauweYuGI',w1:'nQLoh9PvJ8g',sc1:'mTisVqSrfF0',v1:'0lZZOMYR8g8'};
@@ -136,7 +166,7 @@ const LET={l1:1,l2:1,l3:1,l4:1};
 const items=l=>l.w.map(([en,ar,em])=>({en,ar,em,k:en.toLowerCase()}));
 const ITEM={};ALL.forEach(l=>items(l).forEach(i=>ITEM[i.k]=i));
 const AV=['🦊','🐼','🦄','🐯','🐸','🐙','🦁','🐧','🐵','🚀','⚽','🌟'];
-const BADGES=[['first','🥇','أول درس'],['three','⭐','٣ نجوم'],['streak3','🔥','٣ أيام متتالية'],['five','🏆','٥ دروس'],['fixer','🛠️','صححت أخطاءك'],['st1','🥉','المرحلة ١'],['st2','🥈','المرحلة ٢'],['st3','🥇','المرحلة ٣']];
+const BADGES=[['first','🥇','أول درس'],['three','⭐','٣ نجوم'],['streak3','🔥','٣ أيام متتالية'],['five','🏆','٥ دروس'],['fixer','🛠️','صححت أخطاءك'],['st1','🥉','المرحلة ١'],['st2','🥈','المرحلة ٢'],['st3','🥇','المرحلة ٣'],['rv3','🎖️','نجم المراجعة'],['timer','⏱️','سريع البرق']];
 const PRAISE=['ممتاز!','رائع!','أحسنت!','برافو!','عظيم!'];
 
 /* ===== الحالة والتخزين ===== */
@@ -162,7 +192,7 @@ function save(){if(!me||!me.name)return;me.rev=Date.now();const d=JSON.parse(JSO
  else{const a=LS.g('lr_all')||{};a[meId]=d;LS.s('lr_all',a)}}
 async function getL(id){if(db){try{const s=await db.doc('learners/'+id).get();return s.exists?JSON.parse(JSON.stringify(s.data())):null}catch(e){return null}}return(LS.g('lr_all')||{})[id]||null}
 async function parentPin(){if(db){try{const s=await db.doc('settings/parent').get();if(s.exists)return String(s.data().pin)}catch(e){}}return LS.g('lr_pp')||'1994'}
-const fresh=(name,pin,av)=>({name,pin,av,xp:0,streak:0,last:'',lessons:{},mistakes:{},badges:[],bank:[],rev:0});
+const fresh=(name,pin,av)=>({name,pin,av,xp:0,streak:0,last:'',lessons:{},mistakes:{},badges:[],bank:[],rev:0,best:0});
 
 /* ===== الصوت ===== */
 function say(t){return new Promise(r=>{
@@ -231,6 +261,7 @@ function viewHome(){cur='home';inLesson=false;
  <div class="card row" style="align-items:center"><div class="mascot" style="font-size:52px">🦊</div><div style="flex:1;min-width:0"><b>${me.streak>1?'🔥 سلسلة '+me.streak+' أيام':'يلا نتعلم اليوم!'} · ⭐ ${me.xp}</b>
  <div class="note">أنهيت ${ALL.filter(l=>me.lessons[l.id]!=null).length} من ${TOTAL} درساً</div><div class="bar" style="margin-top:6px"><i style="width:${ALL.filter(l=>me.lessons[l.id]!=null).length/TOTAL*100}%"></i></div></div></div>
  <button class="btn alt" id="bkv" style="margin-bottom:10px">📒 بنك الكلمات (${me.bank.length})</button>
+ <button class="btn alt" id="chl" style="margin-bottom:10px">⏱️ تحدي الوقت · ٦٠ ثانية${me.best?' (رقمك '+me.best+')':''}</button>
  ${mk.length?`<button class="btn" id="rev" style="background:var(--p2)">🛠️ راجع أخطاءك (${mk.length})</button>`:''}
  ${[0,1,2].map(st=>{const ls=ALL.slice(st*10,st*10+10),dn=ls.filter(l=>me.lessons[l.id]!=null).length;return `<div class="unit">المرحلة ${st+1} · ${STG[st]} (${dn}/10)</div><div class="map">${ls.map(l=>{const i=l.no-1,sv=me.lessons[l.id];return `<button class="node ${sv?'done':''}" data-i="${i}"><div class="note" style="font-weight:900">${l.no}</div><div class="e">${l.e}</div><div class="t">${l.t}</div><div class="stars">${sv!=null?'★'.repeat(sv)+'☆'.repeat(3-sv):'&nbsp;'}</div></button>`}).join('')}</div>`}).join('')}
  <div class="card note center">الدروس ٣١ إلى ٩٠ قادمة بعد تجربتك للدروس الأولى</div>
@@ -238,8 +269,27 @@ function viewHome(){cur='home';inLesson=false;
  <p class="note center" style="margin-top:24px">${db?'التقدم يُحفظ تلقائياً ويظهر على كل أجهزتك':'التقدم محفوظ على هذا الجهاز فقط'}</p>`;
  $('#lo').onclick=()=>{if(unsub)unsub();unsub=null;me=null;viewLogin()};
  document.querySelectorAll('.node').forEach(n=>n.onclick=()=>startLesson(ALL[+n.dataset.i]));
- $('#bkv').onclick=viewBank;const r=$('#rev');if(r)r.onclick=()=>startLesson({id:'review',t:'مراجعة',w:mk.map(k=>[ITEM[k].en,ITEM[k].ar,ITEM[k].em]).slice(0,8),review:1,u:'x'})}
+ $('#bkv').onclick=viewBank;$('#chl').onclick=startChallenge;const r=$('#rev');if(r)r.onclick=()=>startLesson({id:'review',t:'مراجعة',w:mk.map(k=>[ITEM[k].en,ITEM[k].ar,ITEM[k].em]).slice(0,8),review:1,u:'x'})}
 
+let chT=null;
+function startChallenge(){inLesson=true;cur='chal';clearInterval(chT);
+ const dn=ALL.filter(l=>!l.rv&&me.lessons[l.id]!=null).flatMap(items),base=shuf(dn.length>=4?dn:Object.values(ITEM));
+ let idx=0,score=0,miss=0,t=60,busy=0;
+ app.innerHTML=`<div class="top"><button class="chip" id="x">✕</button><b id="tm" style="font-size:28px">⏱️ 60</b><b id="sc" style="font-size:24px">⭐ 0</b></div><div class="card center"><p>ما معنى هذه الكلمة؟ بسرعة!</p><div class="word" id="cw"></div></div><div class="opts" id="co"></div>`;
+ $('#x').onclick=()=>{clearInterval(chT);viewHome()};
+ const q=()=>{const it=base[idx++%base.length];busy=0;$('#cw').textContent=it.en;
+  const o=shuf([it].concat(shuf(Object.values(ITEM)).filter(p=>p.em!==it.em).slice(0,3)));
+  $('#co').innerHTML=o.map(p=>`<button class="opt" data-k="${p.k}">${p.em}</button>`).join('');
+  document.querySelectorAll('#co .opt').forEach(b=>b.onclick=()=>{if(busy)return;busy=1;const ok=b.dataset.k===it.k;
+   if(ok){score++;beep(1);b.classList.add('right');$('#sc').textContent='⭐ '+score}else{miss++;beep(0);b.classList.add('wrong');me.mistakes[it.k]=(me.mistakes[it.k]||0)+1}
+   setTimeout(()=>{if(t>0)q()},350)});say(it.en)};
+ q();
+ chT=setInterval(()=>{const e=$('#tm');if(!e){clearInterval(chT);return}t--;e.textContent='⏱️ '+t;if(t<=0){clearInterval(chT);endChallenge(score,miss)}},1000)}
+function endChallenge(score,miss){inLesson=false;const rec=score>(me.best||0);if(rec)me.best=score;me.xp+=score*2;
+ if(score>=10&&!me.badges.includes('timer'))me.badges.push('timer');save();if(rec&&score>0)confetti();
+ app.innerHTML=`<div class="center"><div class="mascot">⏱️</div><h1>انتهى الوقت!</h1><div class="card"><div class="row" style="justify-content:space-around"><div><b>${score}</b><div class="note">صحيحة</div></div><div><b>${miss}</b><div class="note">خطأ</div></div><div><b>🏆 ${me.best||0}</b><div class="note">رقمك القياسي</div></div></div></div>
+ ${rec&&score>0?'<h2>رقم قياسي جديد! 🎉</h2>':''}<p class="note">+${score*2} نقطة</p><button class="btn" id="ag">حاول مرة ثانية</button><br><br><button class="btn alt" id="hm">الرئيسية</button></div>`;
+ $('#ag').onclick=startChallenge;$('#hm').onclick=viewHome}
 function viewBank(){cur='bank';
  app.innerHTML=`<div class="top"><h2>بنك الكلمات</h2><button class="btn alt sm" id="hb">رجوع</button></div>${me.bank.length?'':'<p class="note">فارغ. اضغط ＋ بجانب أي كلمة جديدة أثناء الدرس.</p>'}
  ${me.bank.filter(k=>k[0]==='p'&&k[1]===':'&&PHR[k]).map(k=>`<div class="card row"><div style="flex:1"><b dir="ltr">${esc(PHR[k][0])}</b><div>${esc(PHR[k][1])}</div></div>${canSpeak()?`<button class="chip" data-sp="${esc(k)}">🔊</button>`:''}<button class="chip" data-r="${esc(k)}">حذف</button></div>`).join('')}
@@ -259,13 +309,14 @@ function startLesson(l){inLesson=true;cur='lesson';
  if(l.rv){const st=Math.floor((l.no-1)/10)*10,seen={},prev=ALL.slice(st,l.no-1).filter(x=>!x.rv);
   l.w=shuf(prev.flatMap(x=>x.w)).filter(w=>!seen[w[0]]&&(seen[w[0]]=1)).slice(0,8);
   Object.keys(me.mistakes).filter(k=>me.mistakes[k]>0&&ITEM[k]&&!seen[ITEM[k].en]).sort((a,b)=>me.mistakes[b]-me.mistakes[a]).slice(0,3).forEach(k=>{const i=ITEM[k];seen[i.en]=1;l.w.push([i.en,i.ar,i.em])});
-  l.prs=shuf(prev.flatMap(x=>x.ph||[]))}
+  l.prs=shuf(prev.flatMap(x=>x.ph||[]));l.sits=shuf(SIT.filter(z=>prev.find(x=>x.id===z[0])))}
  const its=items(l);
  const pool=its.concat(shuf(ALL.filter(x=>x.u===l.u).flatMap(items)).filter(x=>!its.find(y=>y.k===x.k)),shuf(Object.values(ITEM)));
  const ex=[];
  if(l.rv){its.forEach(it=>{const t=['pick','match','type'];if(!/\s/.test(it.en)&&it.en.length<=8)t.push('arr');ex.push({t:shuf(t)[0],it})});
-  const ps=l.prs||[];ps.slice(0,3).forEach(p=>ex.push({t:'phr',p}));ps.slice(3).filter(p=>{const n=p[0].split(' ').length;return n>=3&&n<=7}).slice(0,2).forEach(p=>ex.push({t:'ord',p}))}
+  const ps=l.prs||[];ps.slice(0,3).forEach(p=>ex.push({t:'phr',p}));ps.slice(3).filter(p=>{const n=p[0].split(' ').length;return n>=3&&n<=7}).slice(0,2).forEach(p=>ex.push({t:'ord',p}));(l.sits||[]).slice(0,3).forEach(z=>ex.push({t:'sit',z}))}
  else its.forEach(it=>{const types=['pick','match','type'];if(!/\s/.test(it.en)&&it.en.length<=8)types.push('arr');shuf(types).slice(0,2).forEach(t=>ex.push({t,it}))});
+ {const z=shuf(SIT.filter(z=>z[0]===l.id))[0];if(z)ex.push({t:'sit',z})}
  const real={l,its,pool,ex:shuf(ex),i:0,ok:0,fail:0,lk:0};S=real;
  const pre=(l.rv||l.review)?[]:preItems(l);
  if(pre.length){S={l:{id:'pre',t:'مراجعة سريعة',review:1,u:'x',ph:[]},its:pre,pool:shuf(Object.values(ITEM)),ex:shuf(pre.map(it=>({t:Math.random()<.5?'pick':'match',it}))),i:0,ok:0,fail:0,lk:0,pre:()=>{S=real;learn(0)}};nextEx();return}
@@ -308,7 +359,7 @@ function phr(){const l=S.l;
  $('#x').onclick=viewHome;$('#pv').onclick=()=>l.yt?vstep():learn(S.its.length-1);$('#nx').onclick=()=>nextEx();
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>say(l.ph[b.dataset.s][0]));
  document.querySelectorAll('[data-b]').forEach(b=>{const k='p:'+l.ph[b.dataset.b][0],p=()=>b.textContent=me.bank.includes(k)?'✓ في البنك':'＋ بنك';p();b.onclick=()=>{if(me.bank.includes(k))me.bank=me.bank.filter(x=>x!==k);else me.bank.push(k);p();save()}})}
-function nextEx(){if(S.i>=S.ex.length)return finish();const e=S.ex[S.i];({pick:exPick,match:exMatch,arr:exArr,type:exType,phr:exPhr,ord:exOrd})[e.t](e)}
+function nextEx(){if(S.i>=S.ex.length)return finish();const e=S.ex[S.i];({pick:exPick,match:exMatch,arr:exArr,type:exType,phr:exPhr,ord:exOrd,sit:exSit})[e.t](e)}
 function head(){return exitBar(S.pre?S.i/S.ex.length*100:50+S.i/S.ex.length*50)+(S.pre?'<div class="center note">⚡ مراجعة سريعة قبل الدرس</div>':'')+(S.i>0?'<button class="chip" id="pe" style="margin-top:8px">→ السابق</button>':'')}
 function bindPrev(){const p=$('#pe');if(p)p.onclick=()=>{S.i--;nextEx()}}
 function opts(it){const o=[it];for(const p of S.pool){if(o.length>=4)break;if(!o.find(x=>x.k===p.k)&&p.em!==it.em)o.push(p)}return shuf(o)}
@@ -335,6 +386,11 @@ function exOrd(e){const [en,ar]=e.p,it={en,ar,em:'💬',k:'p:'+en},ws=en.replace
  const draw=()=>{$('#sl').textContent=pick.map(t=>t.w).join(' ');$('#tl').innerHTML=tl.filter(t=>!pick.includes(t)).map(t=>`<button class="tile" style="width:auto;padding:0 14px;font-size:22px;text-transform:none" data-i="${t.i}">${esc(t.w)}</button>`).join('');
   document.querySelectorAll('#tl .tile').forEach(b=>b.onclick=()=>{pick.push(tl.find(t=>t.i==b.dataset.i));draw();if(pick.length===ws.length){const ok=pick.map(t=>t.w).join(' ')===tgt;$('#tl').innerHTML='';$('#rs').remove();answer(it,ok)}})};
  $('#rs').onclick=()=>{pick=[];draw()};draw()}
+function exSit(e){const [,sit,ans,wr]=e.z,it={en:ans,ar:sit,em:'💬',k:'p:'+ans};
+ const o=shuf([ans].concat(shuf(wr).slice(0,3)));
+ app.innerHTML=head()+`<div class="card center"><p>موقف من الحياة 🎭 ماذا تقول؟</p><h3>${esc(sit)}</h3></div><div class="opts" style="grid-template-columns:1fr">${o.map(x=>`<button class="opt" dir="ltr" style="font-size:20px;min-height:60px" data-k="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+ $('#x').onclick=viewHome;bindPrev();
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.k===ans;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.k===ans)x.classList.add('right')});if(!ok)b.classList.add('wrong');answer(it,ok)})}
 function exArr(e){const it=e.it,w=it.en.toLowerCase();let pick=[];app.innerHTML=head()+`<div class="card center"><p>رتب الحروف</p><div class="big" style="font-size:70px">${it.em}</div><h3>${esc(it.ar)}</h3><div class="tiles" id="sl"></div></div><div class="tiles" id="tl"></div><button class="btn alt sm" id="rs">إعادة</button>`;
  $('#x').onclick=viewHome;bindPrev();const lt=shuf(w.split('').map((c,i)=>({c,i})));
  const draw=()=>{$('#sl').innerHTML=w.split('').map((_,i)=>`<div class="slot">${pick[i]?pick[i].c:''}</div>`).join('');$('#tl').innerHTML=lt.filter(t=>!pick.includes(t)).map(t=>`<button class="tile" data-i="${t.i}">${t.c}</button>`).join('');
@@ -349,7 +405,7 @@ function finish(go){inLesson=false;const t=S.ok+S.fail,acc=t?S.ok/t:1,st=acc>=.9
  if(!l.review){me.lessons[l.id]=Math.max(me.lessons[l.id]||0,st)}
  const td=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(me.last!==td){me.streak=me.last===y?me.streak+1:1;me.last=td}
  const add=b=>{if(!me.badges.includes(b))me.badges.push(b)};
- add('first');if(st===3)add('three');if(me.streak>=3)add('streak3');if(Object.keys(me.lessons).length>=5)add('five');if(l.review&&acc>=.7)add('fixer');[0,1,2].forEach(k=>{if(ALL.slice(k*10,k*10+10).every(x=>me.lessons[x.id]!=null))add('st'+(k+1))});
+ add('first');if(st===3)add('three');if(me.streak>=3)add('streak3');if(Object.keys(me.lessons).length>=5)add('five');if(l.review&&acc>=.7)add('fixer');if(l.rv&&st===3)add('rv3');[0,1,2].forEach(k=>{if(ALL.slice(k*10,k*10+10).every(x=>me.lessons[x.id]!=null))add('st'+(k+1))});
  save();if(go){startLesson(go);return}confetti();
  const nl2=l.review?null:ALL[ALL.findIndex(a=>a.id===l.id)+1];
  const qi=shuf(S.its).slice(0,3).map(i=>`<details class="card"><summary>${i.em} What is this? <span class="note">(ما هذا؟)</span></summary><b dir="ltr">${esc(i.en)}</b> — ${esc(i.ar)}</details>`);
