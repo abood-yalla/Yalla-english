@@ -154,7 +154,7 @@ async function cloudSeed(){try{if(!db||db._local||LS.g('lr_cseed'))return;for(co
 if(typeof claude==='undefined'){db=cloudDb();if(db)cloudSeed()}
 const today=()=>new Date().toISOString().slice(0,10);
 let chain=Promise.resolve();
-function save(){if(!me)return;me.rev=Date.now();const d=JSON.parse(JSON.stringify(me));
+function save(){if(!me||!me.name)return;me.rev=Date.now();const d=JSON.parse(JSON.stringify(me));
  if(db)chain=chain.then(()=>db.doc('learners/'+meId).set(d)).catch(()=>{});
  else{const a=LS.g('lr_all')||{};a[meId]=d;LS.s('lr_all',a)}}
 async function getL(id){if(db){try{const s=await db.doc('learners/'+id).get();return s.exists?JSON.parse(JSON.stringify(s.data())):null}catch(e){return null}}return(LS.g('lr_all')||{})[id]||null}
@@ -192,7 +192,7 @@ function pinPad(onDone,title){
 function viewPin(l,id){pinPad(async v=>{if(v!==String(l.pin))return false;await enter(id);return true},
  `<div class="center"><div class="avatar">${l.av}</div><h2>${esc(l.name)}</h2><p>اكتب رمزك السري</p><button class="btn alt sm" id="back">رجوع</button></div>`);
  $('#back').onclick=()=>viewLogin()}
-async function enter(id){const l=await getL(id);meId=id;me=Object.assign(fresh('', '', '🦊'),l);LS.s('lr_me',id);
+async function enter(id){const l=await getL(id);if(!l){viewLogin();return}meId=id;me=Object.assign(fresh('', '', '🦊'),l);LS.s('lr_me',id);
  if(db){if(unsub)unsub();unsub=db.doc('learners/'+id).onSnapshot(s=>{if(s.exists&&me&&s.data().rev>me.rev&&!inLesson){me=Object.assign(me,JSON.parse(JSON.stringify(s.data())));if(cur==='home')viewHome()}})}
  viewHome()}
 let cur='',inLesson=false;
@@ -206,7 +206,7 @@ async function viewParent(note){
  app.innerHTML=`<div class="top"><h2>لوحة ولي الأمر</h2><button class="btn alt sm" id="out">خروج</button></div><p class="note">${esc(note||'')}</p>
  <div class="card"><h3>إضافة مستخدم</h3><input id="an" placeholder="الاسم" style="margin-bottom:10px"><input id="ap" inputmode="numeric" maxlength="4" placeholder="رمز من ٤ أرقام" style="margin-bottom:10px">
  <div class="row" id="avs" style="justify-content:center;margin-bottom:10px">${AV.map(a=>`<button class="chip" data-a="${a}" style="font-size:28px">${a}</button>`).join('')}</div><button class="btn ok" id="add">إضافة</button></div>
- <div class="card"><h3>المستخدمون (${list.length})</h3><table>${list.map(l=>`<tr><td style="font-size:28px">${l.av}</td><td>${esc(l.name)}</td><td>${(l.xp||0)} نقطة · ${Object.keys(l.lessons||{}).length} دروس</td><td><button class="btn bad sm" data-d="${l.id}">حذف</button></td></tr>`).join('')||'<tr><td>لا أحد بعد</td></tr>'}</table></div>
+ <div class="card"><h3>المستخدمون (${list.length})</h3><table>${list.map(l=>`<tr><td style="font-size:28px">${l.av}</td><td>${esc(l.name||'(بدون اسم)')}</td><td>${(l.xp||0)} نقطة · ${Object.keys(l.lessons||{}).length} دروس</td><td><button class="btn bad sm" data-d="${l.id}">حذف</button></td></tr>`).join('')||'<tr><td>لا أحد بعد</td></tr>'}</table></div>
  <div class="card"><h3>تغيير رمز ولي الأمر</h3><input id="pp" inputmode="numeric" maxlength="4" placeholder="رمز جديد" style="margin-bottom:10px"><button class="btn alt" id="spp">حفظ</button></div>`;
  $('#out').onclick=()=>viewLogin();
  document.querySelectorAll('#avs button').forEach(b=>b.onclick=()=>{av=b.dataset.a;document.querySelectorAll('#avs button').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--p)'});
