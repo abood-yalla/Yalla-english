@@ -74,11 +74,11 @@ table{width:100%;border-collapse:collapse}td{padding:8px 4px;border-bottom:1px s
 <script>
 /* ===== المحتوى ===== */
 const U=[
-{id:'letters',t:'الحروف والأصوات',L:[
- {id:'l1',t:'A – F',e:'🍎',w:[['Apple','تفاحة','🍎'],['Banana','موزة','🍌'],['Cat','قطة','🐱'],['Dog','كلب','🐶'],['Egg','بيضة','🥚'],['Fish','سمكة','🐟']]},
- {id:'l2',t:'G – L',e:'🍇',w:[['Grapes','عنب','🍇'],['Hat','قبعة','🎩'],['Ice cream','آيس كريم','🍦'],['Juice','عصير','🧃'],['Key','مفتاح','🔑'],['Lion','أسد','🦁']]},
- {id:'l3',t:'M – R',e:'🌙',w:[['Moon','قمر','🌙'],['Nose','أنف','👃'],['Octopus','أخطبوط','🐙'],['Pizza','بيتزا','🍕'],['Queen','ملكة','👑'],['Rabbit','أرنب','🐰']]},
- {id:'l4',t:'S – Z',e:'☀️',w:[['Sun','شمس','☀️'],['Tree','شجرة','🌳'],['Umbrella','مظلة','☂️'],['Van','شاحنة','🚐'],['Watch','ساعة يد','⌚'],['Zebra','حمار وحشي','🦓']]}]},
+{id:'letters',t:'البداية',L:[
+ {id:'l1',t:'الحروف',e:'🍎',w:[['Apple','تفاحة','🍎'],['Banana','موزة','🍌'],['Cat','قطة','🐱'],['Dog','كلب','🐶'],['Egg','بيضة','🥚'],['Fish','سمكة','🐟']]},
+ {id:'l2',t:'التحيات',e:'👋',w:[['Hello','مرحبا','👋'],['Goodbye','مع السلامة','🖐️'],['Good morning','صباح الخير','🌅'],['Good night','تصبح على خير','🌙'],['Thank you','شكرا','🙏'],['Please','من فضلك','🤲'],['Sorry','آسف','😔']],ph:[['Hello, my name is Ali.','مرحبا، اسمي علي.'],['How are you?','كيف حالك؟'],['I am fine, thank you.','أنا بخير، شكرا.'],['Nice to meet you.','تشرفت بمعرفتك.']],yt:'greetings for kids'},
+ {id:'l3',t:'أيام الأسبوع',e:'📅',w:[['Monday','الإثنين','1️⃣'],['Tuesday','الثلاثاء','2️⃣'],['Wednesday','الأربعاء','3️⃣'],['Thursday','الخميس','4️⃣'],['Friday','الجمعة','🕌'],['Saturday','السبت','😴'],['Sunday','الأحد','☀️']],ph:[['What day is it today?','ما اليوم اليوم؟'],['It is Friday.','إنه يوم الجمعة.'],['See you on Monday.','أراك يوم الإثنين.']],yt:'days of the week song for kids'},
+ {id:'l4',t:'الفصول والشهور',e:'🍂',w:[['Winter','شتاء','❄️'],['Spring','ربيع','🌸'],['Summer','صيف','☀️'],['Autumn','خريف','🍂'],['Month','شهر','📆'],['Year','سنة','🗓️']],ph:[['What month is it?','ما الشهر الآن؟'],['It is December.','إنه شهر ديسمبر.'],['I like summer.','أحب الصيف.']],yt:'months and seasons song for kids'}]},
 {id:'colors',t:'الألوان',L:[
  {id:'c1',t:'ألوان 1',e:'🎨',w:[['Red','أحمر','🔴'],['Blue','أزرق','🔵'],['Green','أخضر','🟢'],['Yellow','أصفر','🟡'],['Black','أسود','⚫'],['White','أبيض','⚪']]},
  {id:'c2',t:'ألوان 2',e:'🌈',w:[['Orange','برتقالي','🟠'],['Purple','بنفسجي','🟣'],['Brown','بني','🟤'],['Red','أحمر','🔴'],['Blue','أزرق','🔵']]}]},
@@ -120,7 +120,7 @@ const U=[
  {id:'v1',t:'خضار وفواكه',e:'🍓',w:[['Strawberry','فراولة','🍓'],['Lemon','ليمون','🍋'],['Carrot','جزر','🥕'],['Potato','بطاطس','🥔'],['Tomato','طماطم','🍅'],['Cucumber','خيار','🥒']],ph:[['I like strawberries.','أحب الفراولة.'],['Two tomatoes, please.','حبتا طماطم من فضلك.']],yt:'fruits and vegetables vocabulary for kids'}]}];
 const PHX={m1:[['Wake up!','استيقظ!'],['Time for breakfast.','حان وقت الفطور.'],['Are you ready?','هل أنت جاهز؟'],['Let us go!','هيا بنا!']],c1:[['What color is this?','ما لون هذا؟'],['Good job!','أحسنت!']],n1:[['How many?','كم العدد؟'],['I have two cats.','عندي قطتان.']]};
 const YTX={l1:'ABC phonics song letters A B C D E F for kids',l2:'phonics song letters G H I J K L for kids',l3:'phonics song letters M N O P Q R for kids',l4:'phonics song letters S T U V W X Y Z for kids',c1:'colors song for kids red blue green yellow',c2:'more colors vocabulary for kids pink purple orange brown',n1:'numbers song 1 to 5 for kids',n2:'numbers song 6 to 10 for kids',m1:'wake up morning routine vocabulary for kids',m2:'getting ready for school morning routine English'};
-const TIPX={letters:'انطق الحرف مع الكلمة بصوت عالٍ ٣ مرات.',colors:'اسأل نفسك: What color is this? عن أي شيء حولك.',numbers:'عدّ بالإنجليزي أي شيء تراه اليوم.',morning:'كل صباح قل جملة واحدة بالإنجليزي: Wake up!'};
+const TIPX={letters:'قل Hello لشخص اليوم، وسمِّ اليوم الحالي بالإنجليزي.',colors:'اسأل نفسك: What color is this? عن أي شيء حولك.',numbers:'عدّ بالإنجليزي أي شيء تراه اليوم.',morning:'كل صباح قل جملة واحدة بالإنجليزي: Wake up!'};
 U.forEach(u=>{u.tip=u.tip||TIPX[u.id]});
 const BASEL=U.flatMap(u=>u.L.map(l=>({...l,u:u.id,ut:u.t,tip:u.tip,ph:l.ph||PHX[l.id]||[],yt:l.yt||YTX[l.id]})));
 const byId=Object.fromEntries(BASEL.map(l=>[l.id,l]));
@@ -129,7 +129,7 @@ const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'�
 const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق','الحياة اليومية'];
 const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
 const ytl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%253D%253D';
-const VID={l1:'ChqnN3cKzXQ',c1:'RjKN25fvp1c',c2:'Y2VAOHGUh00',n1:'HINKo5nW7ic',n2:'nqtN8JDbxjM',m1:'9auVW2V9MMw',m2:'KHzYOSmPHwQ',sh1:'8ncAY0UUq5s',h1:'jWclbZi78hU',h2:'_DhKMwLL-SM',a1:'mVqZgFy4bfI',a2:'JowCXIZvFBY',f1:'J9_Uknk4avE',f2:'IWMMkp35d6Y',s1:'_B3qKMsR5L0',hl1:'wrjq8KsR2wk',hl2:'5xZYFPJ0fps',t1:'GEvSUrPpftw',sp1:'KgCST4iZ9Nw',fa1:'aB7gmKmceIg',cl1:'AJw3cwavuD4',w1:'zf8rpMnCW_g',sc1:'Qr3bHzu2Q7I',v1:'qQH_-mg882g'};
+const VID={l1:'ChqnN3cKzXQ',l2:'AA5hOCxlRaI',l3:'vcMmiR7jWQc',l4:'z2MEydvTHKA',c1:'RjKN25fvp1c',c2:'Y2VAOHGUh00',n1:'HINKo5nW7ic',n2:'nqtN8JDbxjM',m1:'9auVW2V9MMw',m2:'KHzYOSmPHwQ',sh1:'8ncAY0UUq5s',h1:'jWclbZi78hU',h2:'_DhKMwLL-SM',a1:'mVqZgFy4bfI',a2:'JowCXIZvFBY',f1:'J9_Uknk4avE',f2:'IWMMkp35d6Y',s1:'_B3qKMsR5L0',hl1:'wrjq8KsR2wk',hl2:'5xZYFPJ0fps',t1:'GEvSUrPpftw',sp1:'KgCST4iZ9Nw',fa1:'aB7gmKmceIg',cl1:'AJw3cwavuD4',w1:'zf8rpMnCW_g',sc1:'Qr3bHzu2Q7I',v1:'qQH_-mg882g'};
 const VID2={t1:'gr75FmbDJlI'};
 const vurl=l=>VID[l.id]?'https://www.youtube.com/watch?v='+VID[l.id]:ytl(l.yt);
 const LET={l1:1,l2:1,l3:1,l4:1};
