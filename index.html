@@ -128,6 +128,7 @@ const ORD=['l1','l2','l3','l4','c1','c2','n1','n2','m1','R1','m2','sh1','h1','h2
 const ALL=ORD.map((id,i)=>{const l=id[0]==='R'?{id,t:'مراجعة '+id[1],e:'🏅',w:[],rv:1,u:'x',ph:[],tip:'المراجعة تجمع كلمات وجمل الدروس السابقة وكلمات أخطأت فيها. أعدها حتى تحصل على ٣ نجوم.'}:byId[id];return {...l,no:i+1}});
 const TOTAL=90,STG=['الأساسيات','البيت والأكل والتسوق','الحياة اليومية'];
 const PHR={};ALL.forEach(l=>l.ph.forEach(([e,a])=>PHR['p:'+e]=[e,a]));
+const RD=[['🍃','سهل جدًا'],['🚶','سهل'],['🏃','متوسط'],['🧗','صعب'],['🌋','صعب جدًا']],RR=[['👂','الاستماع'],['✏️','الإملاء'],['📚','كلمات كثيرة'],['📺','الفيديو']],RL=[['⚡','قصير، أبغى أكثر'],['✅','مناسب'],['🐢','طويل']];
 const SIT=[
 ['l2','صديقك سألك: How are you؟ ماذا ترد؟','I am fine, thank you.',['Goodbye.','Good night.','Sorry.']],
 ['l2','تعرفت على شخص جديد. ماذا تقول له؟','Nice to meet you.',['Good night.','I am fine, thank you.','Please.']],
@@ -192,7 +193,7 @@ function save(){if(!me||!me.name)return;me.rev=Date.now();const d=JSON.parse(JSO
  else{const a=LS.g('lr_all')||{};a[meId]=d;LS.s('lr_all',a)}}
 async function getL(id){if(db){try{const s=await db.doc('learners/'+id).get();return s.exists?JSON.parse(JSON.stringify(s.data())):null}catch(e){return null}}return(LS.g('lr_all')||{})[id]||null}
 async function parentPin(){if(db){try{const s=await db.doc('settings/parent').get();if(s.exists)return String(s.data().pin)}catch(e){}}return LS.g('lr_pp')||'1994'}
-const fresh=(name,pin,av)=>({name,pin,av,xp:0,streak:0,last:'',lessons:{},mistakes:{},badges:[],bank:[],rev:0,best:0});
+const fresh=(name,pin,av)=>({name,pin,av,xp:0,streak:0,last:'',lessons:{},mistakes:{},badges:[],bank:[],rev:0,best:0,rates:{}});
 
 /* ===== الصوت ===== */
 function say(t){return new Promise(r=>{
@@ -240,6 +241,7 @@ async function viewParent(note){
  <div class="card"><h3>إضافة مستخدم</h3><input id="an" placeholder="الاسم" style="margin-bottom:10px"><input id="ap" inputmode="numeric" maxlength="4" placeholder="رمز من ٤ أرقام" style="margin-bottom:10px">
  <div class="row" id="avs" style="justify-content:center;margin-bottom:10px">${AV.map(a=>`<button class="chip" data-a="${a}" style="font-size:28px">${a}</button>`).join('')}</div><button class="btn ok" id="add">إضافة</button></div>
  <div class="card"><h3>المستخدمون (${list.length})</h3><table>${list.map(l=>`<tr><td style="font-size:28px">${l.av}</td><td>${esc(l.name||'(بدون اسم)')}</td><td>${(l.xp||0)} نقطة · ${Object.keys(l.lessons||{}).length} دروس</td><td><button class="btn bad sm" data-d="${l.id}">حذف</button></td></tr>`).join('')||'<tr><td>لا أحد بعد</td></tr>'}</table></div>
+ <div class="card"><h3>تقييمات الدروس</h3>${list.map(l=>{const rs=Object.entries(l.rates||{}).filter(([,r])=>r.d||r.len);return `<b>${l.av} ${esc(l.name||'')}</b>${rs.length?`<table>${rs.map(([id,r])=>{const L=ALL.find(x=>x.id===id);return `<tr><td>${L?esc(L.t):id}</td><td>${r.d?RD[r.d-1][0]+' '+RD[r.d-1][1]:'-'}</td><td>${(r.r||[]).map(i=>RR[i][0]).join(' ')}</td><td>${r.len?RL[r.len-1][0]:''}</td></tr>`}).join('')}</table>`:'<p class="note">لا تقييمات بعد</p>'}`}).join('')}</div>
  <div class="card"><h3>تغيير رمز ولي الأمر</h3><input id="pp" inputmode="numeric" maxlength="4" placeholder="رمز جديد" style="margin-bottom:10px"><button class="btn alt" id="spp">حفظ</button></div>`;
  $('#out').onclick=()=>viewLogin();
  document.querySelectorAll('#avs button').forEach(b=>b.onclick=()=>{av=b.dataset.a;document.querySelectorAll('#avs button').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--p)'});
@@ -308,6 +310,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 function preItems(l){const idx=ALL.findIndex(a=>a.id===l.id);if(idx<1)return[];const cur={};(l.w||[]).forEach(w=>cur[w[0].toLowerCase()]=1);
  const prev=ALL.slice(0,idx).filter(x=>!x.rv),last=prev[prev.length-1],out=[],has=k=>out.find(o=>o.k===k)||cur[k],add=k=>{if(ITEM[k]&&!has(k)&&out.length<5)out.push(ITEM[k])};
  Object.keys(me.mistakes).filter(k=>me.mistakes[k]>0).sort((a,b)=>me.mistakes[b]-me.mistakes[a]).slice(0,2).forEach(add);
+ shuf(prev.filter(x=>((me.rates||{})[x.id]||{}).d>=4).flatMap(items).map(i=>i.k)).slice(0,1).forEach(add);
  shuf(me.bank.filter(k=>ITEM[k])).slice(0,1).forEach(add);
  if(last)shuf(items(last)).forEach(i=>{if(out.length<4)add(i.k)});
  shuf(prev.flatMap(items)).forEach(i=>add(i.k));return out}
@@ -419,9 +422,19 @@ function finish(go){inLesson=false;const t=S.ok+S.fail,acc=t?S.ok/t:1,st=acc>=.9
  const quiz=(qi.length||qp.length)?`<div class="unit">🎯 كويز سريع (اضغط للجواب)</div>${qi.join('')}${qp.join('')}`:'';
  app.innerHTML=`<div class="center"><div class="mascot">🦊</div><h1>${st===3?'مذهل!':st===2?'جيد جداً!':'أحسنت، كمّل!'}</h1><div class="big" style="font-size:64px">${[0,1,2].map(i=>`<span class="st" style="animation-delay:${.25+i*.18}s;${i<st?'color:var(--gold)':'opacity:.35'}">★</span>`).join('')}</div>
  <div class="card"><div class="row" style="justify-content:space-around"><div><b>+${xp}</b><div class="note">نقطة</div></div><div><b>${S.ok}/${t}</b><div class="note">صحيحة</div></div><div><b>🔥 ${me.streak}</b><div class="note">أيام</div></div></div></div>
+ ${(!l.rv&&!l.review)?`<div class="card" id="rt"><b>كيف كان الدرس؟ <span class="note">(اختياري)</span></b>
+ <div class="row" style="flex-wrap:wrap;margin:8px 0" id="rd">${RD.map((r,i)=>`<button class="chip" data-v="${i+1}">${r[0]} ${r[1]}</button>`).join('')}</div>
+ <div id="rr" hidden><div class="note">ما الصعب فيه؟ (اختر أكثر من واحد)</div><div class="row" style="flex-wrap:wrap;margin:8px 0">${RR.map((r,i)=>`<button class="chip" data-v="${i}">${r[0]} ${r[1]}</button>`).join('')}</div></div>
+ <div class="note">طول الدرس؟</div><div class="row" style="flex-wrap:wrap;margin:8px 0" id="rl">${RL.map((r,i)=>`<button class="chip" data-v="${i+1}">${r[0]} ${r[1]}</button>`).join('')}</div></div>`:''}
  ${quiz}${l.tip?`<div class="card"><b>💡 نصيحة:</b> ${esc(l.tip)}</div>`:''}
 
  ${nl2?'<button class="btn" id="nxl">القسم التالي</button><br><br>':''}<button class="btn alt" id="hm">الرئيسية</button><br><br><button class="btn alt" id="rp">أعد الدرس</button></div>`;
+ const rt=$('#rt');if(rt){me.rates=me.rates||{};const R=()=>me.rates[l.id]||(me.rates[l.id]={d:0,r:[],len:0});
+  const mark=(sel,fn)=>document.querySelectorAll(sel+' .chip').forEach(b=>{b.style.borderColor=fn(+b.dataset.v)?'var(--p)':'';b.style.background=fn(+b.dataset.v)?'var(--p)':'';b.style.color=fn(+b.dataset.v)?'#fff':''});
+  const draw=()=>{const r=R();mark('#rd',v=>r.d===v);mark('#rl',v=>r.len===v);mark('#rr',v=>r.r.includes(v));$('#rr').hidden=!(r.d>=4)};
+  document.querySelectorAll('#rd .chip').forEach(b=>b.onclick=()=>{const r=R();r.d=+b.dataset.v;if(r.d<4)r.r=[];draw();save()});
+  document.querySelectorAll('#rl .chip').forEach(b=>b.onclick=()=>{R().len=+b.dataset.v;draw();save()});
+  document.querySelectorAll('#rr .chip').forEach(b=>b.onclick=()=>{const r=R(),v=+b.dataset.v;r.r=r.r.includes(v)?r.r.filter(x=>x!==v):r.r.concat(v);draw();save()});draw()}
  if(nl2)$('#nxl').onclick=()=>startLesson(nl2);
  $('#hm').onclick=viewHome;$('#rp').onclick=()=>startLesson(l)}
 
