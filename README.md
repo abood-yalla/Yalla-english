@@ -29,3 +29,12 @@ Clone this repo, open `index.html`, and continue from the "Planned" list below.
 - Collect Ali and Wateen feedback (lesson ratings are in the parent panel).
 - Still open: delete the nameless fox user; kids log out/in; airport/hotel video review by Abdullah.
 - Later: lesson number at top of lesson, pronunciation test, lessons 31-90, optional A1-to-A2 path.
+
+## Features built so far (2026-12-09)
+- Two fixed YouTube videos per lesson (VID and VID2 maps in index.html); hotel video is the second link of the airport lesson.
+- Lessons 2-4 are greetings, days of the week, seasons and months; lesson 1 is the alphabet.
+- Quick 5-question review before every lesson (mistakes, hard-rated lessons, bank, previous lesson, older lessons).
+- Review sections R1-R3 mix words, phrases, sentence ordering, life situations (SIT list) and mistakes.
+- 60-second time challenge with personal best (field best); badges grid at the top; A0-to-A1 progress line counted over 90 lessons.
+- After each lesson: rating of difficulty, reasons (listening, dictation, many words, video) and length; saved in field rates and shown in the parent panel.
+- Not built yet (ideas): leaderboard between the two kids, A1-to-A2 path with grammar and short stories.
