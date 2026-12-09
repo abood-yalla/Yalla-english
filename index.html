@@ -260,7 +260,7 @@ function viewHome(){cur='home';inLesson=false;
  app.innerHTML=`<div class="top"><div class="row"><div style="font-size:44px">${me.av}</div><div><b>${esc(me.name)}</b><div class="note">المستوى ${lvl()}</div></div></div><button class="chip" id="lo">خروج</button></div>
  <div class="card row" style="align-items:center"><div class="mascot" style="font-size:52px">🦊</div><div style="flex:1;min-width:0"><b>${me.streak>1?'🔥 سلسلة '+me.streak+' أيام':'يلا نتعلم اليوم!'} · ⭐ ${me.xp}</b>
  <div class="note">أنهيت ${ALL.filter(l=>me.lessons[l.id]!=null).length} من ${TOTAL} درساً</div><div class="bar" style="margin-top:6px"><i style="width:${ALL.filter(l=>me.lessons[l.id]!=null).length/TOTAL*100}%"></i></div></div></div>
- ${(()=>{const n=ALL.length,dn=ALL.filter(l=>me.lessons[l.id]!=null).length,pc=Math.round(dn/n*100),hue=Math.round(pc*1.2);
+ ${(()=>{const n=TOTAL,dn=ALL.filter(l=>me.lessons[l.id]!=null).length,pc=Math.round(dn/n*100),hue=Math.round(pc*1.2);
  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>مسارك: A0 ← A1</b><b style="font-size:22px;color:hsl(${hue},75%,42%)"><span dir="ltr">${pc}%</span></b></div>
  <div class="bar" dir="ltr" style="height:20px;margin:10px 0 6px"><i style="width:${pc}%;background:linear-gradient(90deg,hsl(0,75%,55%),hsl(${hue},75%,45%))"></i></div>
  <div class="row" style="justify-content:space-between" dir="ltr"><span class="note"><b>A0</b> مبتدئ</span><span class="note">${dn}/${n}</span><span class="note"><b>A1</b> أساسي</span></div>
