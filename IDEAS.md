@@ -42,6 +42,9 @@ Rule: every new idea is written here the moment it is mentioned, with its status
 - Goal is A0 to A2 as a start; British pronunciation wanted (fallback voice is set to en-GB; the cloud voice is not guaranteed British)
 - Work on this site is kept in a separate chat; nothing is published without approval
 
+## Reference sites (owner shared)
+- eng-stud.netlify.app (a free school English study portal by Saad Alnefaj, covers grammar, vocabulary, reading and expression in a simplified way); could not be opened from here, ask the owner what he liked in it
+
 ## Rejected / rules
 - Do not use the ElevenLabs connector until the owner says OK
 - No pressure on the kids: ratings are optional, mistakes never block progress
